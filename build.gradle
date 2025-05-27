@@ -4,12 +4,15 @@ plugins {
 }
 
 repositories {
+    jcenter()
+    maven { url "https://jitpack.io" }
     mavenCentral()
 }
 
 dependencies {
     implementation "org.openjfx:javafx-controls:21.0.2"
     implementation "org.openjfx:javafx-fxml:21.0.2"
+    implementation 'com.github.polygon-io:client-jvm:vX.Y.Z'
 }
 
 javafx {
