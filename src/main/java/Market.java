@@ -11,7 +11,4 @@ public class Market {
 
     }
 
-    private static void getStocks(){
-        
-    }
 }

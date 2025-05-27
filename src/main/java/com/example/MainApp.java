@@ -19,16 +19,22 @@ public class MainApp extends Application {
         stage.setTitle("JavaFX App");
         stage.setScene(scene);
         stage.show();
+        // Adding user dropdown list
     }
 
     /// Setup for the app
-    // When you first open the app you get to select which user you want to use
+    // When you first open the app you get to select which user you want to use, return list to be used in dropdown list
     private void userSelector(){
+        int length = 0; // number of users in users directory
+        String[] unloadedUsers = new String[length + 1]; // Place to store dedicated users
+        unloadedUsers[length] = "Create new user";
+        for (String user: users){
 
+        }
     }
     // Load the data from the various apis into a text file, for later
-    private void loadData(){
-
+    private void loadData(String user){
+        ;
     }
 
 
