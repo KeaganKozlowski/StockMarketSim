@@ -1,16 +1,22 @@
 plugins {
     id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 repositories {
     mavenCentral()
 }
 
+javafx {
+    version "21.0.2"
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
+}
+
 dependencies {
-    implementation "org.openjfx:javafx-controls:23.02.05"
-    implementation "org.openjfx:javafx-fxml:23.02.05"
+    implementation "org.openjfx:javafx-controls:21.0.2"
+    implementation "org.openjfx:javafx-fxml:21.0.2"
 }
 
 application {
-    mainClass = 'your.package.MainApp'
+    mainClass = 'MainApp'
 }
