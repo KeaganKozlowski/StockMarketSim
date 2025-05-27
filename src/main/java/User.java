@@ -1,4 +1,6 @@
 import java.util.HashMap;
+import java.io.IOException;
+import java.io.File;
 
 public class User {
     // User attributes
@@ -47,7 +49,7 @@ public class User {
     }
 
     private int calculatePortfolioValue(){
-        return 0;
+        return this.balance;
     }
 
     private void buyStocks(String stock, int quantity, int price){
