@@ -10,7 +10,7 @@ public class User {
     private int portfolioValue;
     private String[] transactionHistory;
 
-    private void User(String userName, int balance, String stocks, String tranactions){ // Used for loading data from a file
+    private User(String userName, int balance, String stocks, String tranactions){ // Used for loading data from a file
         // Adding username to the user
         this.userName = userName;
         // Setting balance
@@ -33,7 +33,7 @@ public class User {
 
     }
 
-    private void User(String userName){ // Used for creating users
+    private User(String userName){ // Used for creating users
         // Adding username to user
         this.userName = userName;
         // Setting balance
