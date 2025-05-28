@@ -7,4 +7,4 @@ Project which allows the user to simulate the stock market.
 3. Buy/Sell stocks
 4. Build a stock portfolio
 ### Advanced features:
-1. com.example.Stock graphs
+1. Market Stock graphs
