@@ -40,4 +40,8 @@ public class Stock {
     private void showVolume(){
         System.out.println("This is the current volume of the " + this.name + " stock = " + this.volume);
     }
+
+    public void displayInformation(){
+        System.out.println(this.symbol + this.name + this.marketCap + this.price + this.dailyChange + this.industry + this.volume);
+    }
 }

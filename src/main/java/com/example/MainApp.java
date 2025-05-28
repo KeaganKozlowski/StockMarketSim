@@ -21,7 +21,7 @@ public class MainApp extends Application {
     public void start(Stage stage) {
         Label label = new Label("Hello, JavaFX!");
         StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 400, 300);
+        Scene scene = new Scene(root, 1280, 900);
         stage.setTitle("JavaFX App");
         stage.setScene(scene);
         stage.show();
@@ -66,7 +66,6 @@ public class MainApp extends Application {
             return Collections.emptyList();
         }
     }
-
     public static void main(String[] args) {
         launch(args);
     }
