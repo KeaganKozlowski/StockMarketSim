@@ -1,4 +1,4 @@
-﻿Symbol,Company Name,Market Cap,Stock Price,% Change,Industry,Volume,PE Ratio,Change 1W,Change 1M,Change 3M,Change 6M,Change YTD,Change 1Y,Change 3Y,Change 5Y
+﻿Symbol,Company Name,com.example.Market Cap,com.example.Stock Price,% Change,Industry,Volume,PE Ratio,Change 1W,Change 1M,Change 3M,Change 6M,Change YTD,Change 1Y,Change 3Y,Change 5Y
 MSFT,Microsoft Corporation,3424096852600,460.69,2.33%,Software - Infrastructure,20974293,35.60,0.55%,17.57%,15.25%,7.64%,9.30%,7.10%,73.26%,153.73%
 NVDA,NVIDIA Corporation,3304519800000,135.50,3.21%,Semiconductors,192953613,46.09,0.83%,22.06%,3.22%,-1.04%,0.90%,27.27%,659.06%,1454.26%
 AAPL,Apple Inc.,2990296518000,200.21,2.53%,Consumer Electronics,56288475,31.19,-3.21%,-4.33%,-16.70%,-14.83%,-20.05%,5.39%,39.25%,152.85%
@@ -75,7 +75,7 @@ QCOM,QUALCOMM Incorporated,163195740000,148.63,2.24%,Semiconductors,9788753,15.1
 SCHW,The Charles Schwab Corporation,161038051100,88.63,1.41%,Capital Markets,6809005,26.86,-0.62%,10.87%,12.62%,7.76%,19.75%,22.64%,28.79%,156.90%
 SONY,Sony Group Corporation,159869952000,26.56,4.03%,Consumer Electronics,6992462,21.10,2.95%,6.37%,4.32%,37.12%,25.52%,65.40%,46.68%,113.57%
 UL,Unilever PLC,159246103800,63.74,-0.06%,Household & Personal Products,1836583,26.72,0.71%,1.79%,13.80%,7.85%,12.42%,16.83%,45.46%,24.79%
-SPGI,S&P Global Inc.,158471890000,516.70,1.31%,Financial Data & Stock Exchanges,875301,40.59,-1.19%,7.65%,-2.37%,-1.01%,3.75%,17.90%,46.59%,65.43%
+SPGI,S&P Global Inc.,158471890000,516.70,1.31%,Financial Data & com.example.Stock Exchanges,875301,40.59,-1.19%,7.65%,-2.37%,-1.01%,3.75%,17.90%,46.59%,65.43%
 MUFG,"Mitsubishi UFJ Financial Group, Inc.",162701995618,14.14,4.43%,Banks - Diversified,9047693,19.36,3.14%,15.24%,10.21%,21.69%,20.65%,40.56%,138.85%,250.00%
 BSX,Boston Scientific Corporation,157073206500,106.17,1.60%,Medical Devices,6910661,77.50,-0.35%,4.19%,4.54%,17.69%,18.86%,40.38%,164.50%,193.37%
 TMO,Thermo Fisher Scientific Inc.,152337703700,403.55,2.51%,Diagnostics & Research,2705733,23.67,-2.47%,-4.88%,-24.33%,-21.33%,-22.43%,-30.90%,-25.28%,21.34%
@@ -127,8 +127,8 @@ APH,Amphenol Corporation,106843968000,88.33,3.25%,Electronic Components,7492371,
 KLAC,KLA Corporation,104346083460,789.06,4.21%,Semiconductor Equipment & Materials,1292643,28.69,-0.16%,13.60%,6.84%,24.96%,25.22%,1.28%,123.35%,346.71%
 MDT,Medtronic plc,104116597200,81.18,0.62%,Medical Devices,8294453,24.67,-6.01%,-3.54%,-10.38%,-5.25%,1.63%,-1.35%,-18.36%,-16.44%
 RIO,Rio Tinto Group,98779326054,60.80,-1.27%,Other Industrial Metals & Mining,4492585,8.60,-2.31%,0.40%,-1.27%,-1.98%,3.38%,-15.38%,-15.71%,18.15%
-CME,CME Group Inc.,102470832160,284.36,0.10%,Financial Data & Stock Exchanges,1792868,28.61,2.34%,6.78%,14.67%,21.32%,22.45%,32.31%,44.41%,55.84%
-ICE,"Intercontinental Exchange, Inc.",102415186040,178.54,1.37%,Financial Data & Stock Exchanges,2831517,36.96,1.28%,9.38%,4.31%,11.25%,19.82%,30.95%,79.38%,89.47%
+CME,CME Group Inc.,102470832160,284.36,0.10%,Financial Data & com.example.Stock Exchanges,1792868,28.61,2.34%,6.78%,14.67%,21.32%,22.45%,32.31%,44.41%,55.84%
+ICE,"Intercontinental Exchange, Inc.",102415186040,178.54,1.37%,Financial Data & com.example.Stock Exchanges,2831517,36.96,1.28%,9.38%,4.31%,11.25%,19.82%,30.95%,79.38%,89.47%
 RELX,RELX PLC,102255482128,55.66,0.40%,Specialty Business Services,782492,43.19,1.22%,3.94%,15.36%,18.91%,22.55%,24.55%,93.80%,139.91%
 MSTR,MicroStrategy Incorporated,101760616327,372.20,0.73%,Software - Application,14115975,,-10.73%,0.95%,41.38%,5.23%,28.51%,120.91%,1622.35%,2884.52%
 ENB,Enbridge Inc.,100380091200,46.04,-0.04%,Oil & Gas Midstream,5139061,24.55,0.94%,-0.32%,10.28%,7.82%,8.51%,27.04%,0.41%,45.19%
@@ -163,7 +163,7 @@ TRI,Thomson Reuters Corporation,87762127077,194.82,-0.15%,Specialty Business Ser
 AJG,Arthur J. Gallagher & Co.,87778275000,342.75,1.39%,Insurance Brokers,976453,52.89,0.71%,6.34%,4.39%,9.52%,20.75%,35.98%,112.86%,271.02%
 DASH,"DoorDash, Inc.",86820930083,204.89,-0.61%,Internet Content & Information,5325169,266.09,-0.14%,9.12%,3.17%,14.46%,22.14%,81.59%,178.04%,
 MDLZ,"Mondelez International, Inc.",86623458000,66.90,1.15%,Confectioners,6600522,24.87,1.56%,2.00%,5.44%,3.11%,12.00%,-2.05%,7.04%,34.91%
-MCO,Moody's Corporation,86575076000,481.24,2.47%,Financial Data & Stock Exchanges,609356,41.56,-1.18%,9.72%,-3.43%,-3.69%,1.66%,17.20%,60.71%,85.31%
+MCO,Moody's Corporation,86575076000,481.24,2.47%,Financial Data & com.example.Stock Exchanges,609356,41.56,-1.18%,9.72%,-3.43%,-3.69%,1.66%,17.20%,60.71%,85.31%
 RACE,Ferrari N.V.,86155650667,483.47,1.52%,Auto Manufacturers,439159,50.43,-3.12%,4.92%,0.72%,11.99%,13.80%,16.17%,145.39%,197.01%
 EQIX,"Equinix, Inc.",85768677390,876.81,1.55%,REIT - Specialty,501964,91.62,0.11%,4.62%,-3.68%,-10.37%,-7.01%,14.45%,30.87%,33.25%
 PH,Parker-Hannifin Corporation,85727537980,670.91,2.44%,Specialty Industrial Machinery,564358,25.82,-1.34%,12.19%,1.56%,-5.08%,5.48%,26.63%,150.33%,273.50%
@@ -212,7 +212,7 @@ ITUB,Itaú Unibanco Holding S.A.,68042996792,6.73,1.20%,Banks - Regional,4007223
 EPD,Enterprise Products Partners L.P.,68320350000,31.50,0.67%,Oil & Gas Midstream,2804188,11.80,-2.14%,0.90%,-4.95%,-4.14%,0.45%,11.66%,15.05%,62.71%
 USB,U.S. Bancorp,68148232200,43.74,1.86%,Banks - Regional,6500472,10.80,-1.51%,9.57%,-4.39%,-18.49%,-8.55%,7.92%,-16.11%,22.08%
 EMR,Emerson Electric Co.,68045625000,120.97,2.31%,Specialty Industrial Machinery,2591992,28.87,2.53%,14.90%,0.93%,-9.05%,-2.39%,6.66%,39.69%,104.10%
-COIN,"Coinbase Global, Inc.",67853404274,266.40,1.23%,Financial Data & Stock Exchanges,7884467,49.52,1.92%,27.08%,25.09%,-9.17%,7.29%,12.10%,281.28%,
+COIN,"Coinbase Global, Inc.",67853404274,266.40,1.23%,Financial Data & com.example.Stock Exchanges,7884467,49.52,1.92%,27.08%,25.09%,-9.17%,7.29%,12.10%,281.28%,
 CVNA,Carvana Co.,67007454213,312.91,2.89%,Auto & Truck Dealerships,3109086,109.03,3.51%,31.95%,34.51%,22.23%,53.87%,186.68%,906.47%,215.47%
 JCI,Johnson Controls International plc,66475907940,101.02,3.09%,Building Products & Equipment,5542073,27.01,3.45%,24.61%,18.97%,20.62%,27.99%,36.70%,88.47%,225.14%
 CNI,Canadian National Railway Company,66025550000,105.22,0.23%,Railroads,1636969,21.22,-2.08%,8.36%,4.73%,-4.03%,3.66%,-17.09%,-6.50%,23.31%
@@ -292,7 +292,7 @@ CTVA,"Corteva, Inc.",48031589700,70.41,1.95%,Agricultural Inputs,4534243,42.67,1
 AIG,"American International Group, Inc.",47933366100,83.17,1.90%,Insurance - Diversified,2841152,19.90,-1.08%,2.40%,6.40%,9.00%,14.25%,6.59%,44.07%,168.20%
 TEL,TE Connectivity plc,47853628020,161.37,2.42%,Electronic Components,1369553,35.31,-0.93%,11.78%,5.66%,7.68%,12.87%,6.96%,29.26%,100.16%
 FAST,Fastenal Company,47771073600,41.64,2.44%,Industrial Distribution,5039483,41.64,1.66%,3.16%,12.71%,-0.98%,15.81%,26.14%,58.57%,109.67%
-NDAQ,"Nasdaq, Inc.",47686573320,83.06,1.57%,Financial Data & Stock Exchanges,3853699,37.75,1.50%,10.22%,3.77%,0.50%,7.44%,33.47%,65.10%,114.29%
+NDAQ,"Nasdaq, Inc.",47686573320,83.06,1.57%,Financial Data & com.example.Stock Exchanges,3853699,37.75,1.50%,10.22%,3.77%,0.50%,7.44%,33.47%,65.10%,114.29%
 KMB,Kimberly-Clark Corporation,47399915600,142.85,0.92%,Household & Personal Products,2594117,19.46,0.86%,8.54%,2.65%,2.23%,9.01%,8.27%,7.89%,5.04%
 GM,General Motors Company,47196844150,49.09,0.82%,Auto Manufacturers,8936848,6.84,-2.23%,4.20%,1.30%,-10.40%,-7.85%,11.29%,31.19%,79.16%
 JD,"JD.com, Inc.",46906413026,32.54,-2.43%,Internet Retail,11839533,7.99,-4.15%,0.03%,-23.49%,-7.90%,-6.14%,7.50%,-38.28%,-38.14%
@@ -311,7 +311,7 @@ EXC,Exelon Corporation,44328901400,43.91,0.55%,Utilities - Regulated Electric,83
 VRSK,"Verisk Analytics, Inc.",44225725440,316.16,0.76%,Consulting Services,687323,46.29,0.98%,10.53%,9.77%,7.26%,14.79%,25.67%,82.00%,97.03%
 TGT,Target Corporation,44068376400,96.99,2.86%,Discount Stores,6501845,10.95,-1.15%,0.42%,-21.81%,-23.36%,-28.25%,-33.22%,-40.57%,-15.75%
 SU,Suncor Energy Inc.,43849157600,35.72,0.03%,Oil & Gas Integrated,2617369,10.65,1.42%,0.34%,-6.59%,-9.66%,0.11%,-11.36%,-9.75%,102.49%
-MSCI,MSCI Inc.,43837918185,566.59,1.42%,Financial Data & Stock Exchanges,433477,38.94,-0.81%,5.83%,-2.22%,-5.88%,-5.57%,14.93%,30.92%,73.71%
+MSCI,MSCI Inc.,43837918185,566.59,1.42%,Financial Data & com.example.Stock Exchanges,433477,38.94,-0.81%,5.83%,-2.22%,-5.88%,-5.57%,14.93%,30.92%,73.71%
 CCI,Crown Castle Inc.,43785402450,100.55,0.39%,REIT - Specialty,2094821,,-2.30%,0.36%,9.74%,-5.41%,10.79%,2.48%,-46.38%,-36.99%
 FLUT,Flutter Entertainment plc,43327399481,245.22,1.76%,Gambling,1873864,84.85,-0.68%,5.18%,-10.25%,-11.07%,-5.12%,20.14%,111.94%,88.63%
 E,Eni S.p.A.,45231647235,29.61,1.75%,Oil & Gas Integrated,217047,16.63,-0.03%,1.86%,-1.00%,5.30%,8.22%,-4.94%,-3.80%,63.77%
@@ -486,7 +486,7 @@ FTS,Fortis Inc.,24342648000,48.53,0.35%,Utilities - Regulated Electric,463971,21
 FCNCO,"First Citizens BancShares, Inc.",24018603853,22.68,1.30%,Banks - Regional,7731,0.39,0.04%,3.37%,-2.79%,-5.06%,1.07%,-0.02%,-5.09%,
 IQV,IQVIA Holdings Inc.,24313420000,140.54,2.58%,Diagnostics & Research,2960055,19.17,-3.04%,-6.48%,-26.40%,-30.16%,-28.48%,-38.79%,-32.34%,-2.06%
 FE,FirstEnergy Corp.,24298267600,42.10,-0.02%,Utilities - Regulated Electric,3535338,22.28,-1.47%,-0.57%,-2.21%,-0.43%,5.83%,8.03%,-2.82%,3.41%
-CBOE,"Cboe Global Markets, Inc.",24215928380,231.26,-0.14%,Financial Data & Stock Exchanges,655574,30.35,2.30%,8.27%,12.64%,6.43%,18.35%,26.66%,111.39%,128.02%
+CBOE,"Cboe Global Markets, Inc.",24215928380,231.26,-0.14%,Financial Data & com.example.Stock Exchanges,655574,30.35,2.30%,8.27%,12.64%,6.43%,18.35%,26.66%,111.39%,128.02%
 MKL,Markel Group Inc.,24203422376,1908.08,2.56%,Insurance - Property & Casualty,45436,14.05,0.49%,5.82%,1.11%,7.45%,10.54%,17.91%,38.56%,107.63%
 STE,STERIS plc,24189346960,246.20,1.32%,Medical Devices,531697,52.16,-1.70%,9.42%,10.38%,13.95%,19.77%,7.43%,6.71%,55.16%
 MTD,Mettler-Toledo International Inc.,24167071152,1162.84,4.37%,Diagnostics & Research,162163,29.03,-1.95%,9.52%,-9.82%,-5.64%,-4.97%,-21.40%,-7.60%,51.81%
@@ -609,7 +609,7 @@ PFG,"Principal Financial Group, Inc.",17686427990,78.84,2.38%,Asset Management,9
 GPC,Genuine Parts Company,17663803300,127.27,0.84%,Auto Parts,1146077,20.90,-0.59%,9.11%,4.23%,-0.49%,9.00%,-12.36%,-6.45%,54.57%
 DKNG,DraftKings Inc.,17642967300,35.55,1.34%,Gambling,7062860,,-1.44%,5.21%,-18.01%,-17.44%,-4.44%,-12.89%,149.65%,6.47%
 RIVN,"Rivian Automotive, Inc.",17500280463,15.37,-1.66%,Auto Manufacturers,36961449,,-9.16%,21.79%,34.83%,33.07%,15.56%,47.22%,-47.42%,
-FDS,FactSet Research Systems Inc.,17569127829,462.99,0.04%,Financial Data & Stock Exchanges,309718,32.91,-1.53%,9.07%,2.05%,-5.70%,-3.60%,6.18%,22.21%,56.65%
+FDS,FactSet Research Systems Inc.,17569127829,462.99,0.04%,Financial Data & com.example.Stock Exchanges,309718,32.91,-1.53%,9.07%,2.05%,-5.70%,-3.60%,6.18%,22.21%,56.65%
 GWRE,"Guidewire Software, Inc.",17561263352,209.36,-0.28%,Software - Application,1247124,,-2.76%,6.04%,4.31%,2.40%,24.19%,73.14%,161.80%,110.33%
 CFG,"Citizens Financial Group, Inc.",17528092580,40.42,2.15%,Banks - Regional,4661276,12.83,-2.13%,9.07%,-10.16%,-15.97%,-7.63%,14.34%,0.30%,69.05%
 WSO.B,"Watsco, Inc.",19082815625,471.13,-0.08%,Industrial Distribution,,36.07,-0.08%,-6.54%,-6.03%,-11.94%,-11.94%,5.84%,76.91%,178.21%
@@ -648,11 +648,11 @@ BF.A,Brown-Forman Corporation,16259172262,34.34,1.45%,Beverages - Wineries & Dis
 DECK,Deckers Outdoor Corporation,16537295040,108.96,7.83%,Footwear & Accessories,7532094,17.21,-15.43%,-0.21%,-24.84%,-43.95%,-46.35%,-36.71%,149.38%,263.10%
 DT,"Dynatrace, Inc.",16253938080,54.24,1.82%,Software - Application,2571055,33.90,1.86%,16.85%,-7.74%,-2.48%,-0.20%,15.58%,44.26%,45.49%
 CNH,CNH Industrial N.V.,16180118500,12.95,1.49%,Farm & Heavy Construction Machinery,25436869,15.79,-4.85%,11.25%,1.73%,4.60%,14.30%,21.37%,-11.30%,114.05%
-TRU,TransUnion,16132223800,82.67,-0.59%,Financial Data & Stock Exchanges,3035840,43.97,-8.54%,0.71%,-12.93%,-17.93%,-10.83%,8.36%,-3.09%,-2.62%
+TRU,TransUnion,16132223800,82.67,-0.59%,Financial Data & com.example.Stock Exchanges,3035840,43.97,-8.54%,0.71%,-12.93%,-17.93%,-10.83%,8.36%,-3.09%,-2.62%
 COO,"The Cooper Companies, Inc.",16116468790,80.59,2.23%,Medical Instruments & Supplies,2684416,38.93,-1.12%,-0.37%,-11.43%,-21.48%,-12.34%,-15.07%,-6.21%,8.21%
 Z,"Zillow Group, Inc.",16139575143,67.01,1.48%,Internet Content & Information,1631652,,-0.25%,1.12%,-14.45%,-21.03%,-9.51%,68.92%,74.19%,13.83%
 ALAB,"Astera Labs, Inc.",16085985647,97.54,3.09%,Semiconductors,3560758,295.58,3.26%,47.54%,17.52%,-7.53%,-26.36%,35.49%,,
-SFM,"Sprouts Farmers Market, Inc.",16078167980,164.30,0.53%,Grocery Stores,1900039,37.00,-2.21%,-2.22%,8.67%,7.17%,29.30%,98.48%,528.30%,572.26%
+SFM,"Sprouts Farmers com.example.Market, Inc.",16078167980,164.30,0.53%,Grocery Stores,1900039,37.00,-2.21%,-2.22%,8.67%,7.17%,29.30%,98.48%,528.30%,572.26%
 VIV,Telefônica Brasil S.A.,16107159575,9.91,1.33%,Telecom Services,1613156,19.76,1.33%,4.54%,15.64%,11.35%,31.26%,11.85%,-9.08%,8.07%
 CLX,The Clorox Company,16067261080,130.36,-0.40%,Household & Personal Products,2190150,23.40,-3.80%,-5.72%,-14.96%,-22.10%,-19.73%,-0.89%,-10.96%,-33.87%
 YUMC,"Yum China Holdings, Inc.",16142529760,43.24,1.45%,Restaurants,3048034,18.09,-1.73%,-5.09%,-11.74%,-4.93%,-10.23%,20.99%,0.49%,-4.10%
@@ -665,7 +665,7 @@ BEP,Brookfield Renewable Partners L.P.,6781825050,23.87,1.32%,Utilities - Renewa
 FLEX,Flex Ltd.,15858463680,42.48,2.41%,Electronic Components,4008769,20.13,0.50%,20.61%,6.84%,6.41%,10.65%,28.07%,240.19%,464.29%
 BAX,Baxter International Inc.,15841712219,30.87,2.49%,Medical Instruments & Supplies,2885244,,-1.88%,2.15%,-12.45%,-6.08%,5.86%,-8.94%,-59.25%,-63.90%
 RS,"Reliance, Inc.",15789051144,300.24,2.83%,Steel,406595,21.40,-1.22%,5.63%,2.02%,-6.73%,11.51%,-1.17%,50.78%,218.93%
-KSPI,Joint Stock Company Kaspi.kz,15678220160,82.51,2.26%,Software - Infrastructure,250061,7.42,0.26%,-7.97%,-20.15%,-24.73%,-12.88%,-32.48%,,
+KSPI,Joint com.example.Stock Company Kaspi.kz,15678220160,82.51,2.26%,Software - Infrastructure,250061,7.42,0.26%,-7.97%,-20.15%,-24.73%,-12.88%,-32.48%,,
 GME,GameStop Corp.,15659973000,35.01,5.99%,Specialty Retail,33217805,106.09,22.80%,27.50%,42.26%,15.43%,11.71%,84.26%,9.01%,3068.33%
 EXPD,"Expeditors International of Washington, Inc.",15650417440,114.28,1.62%,Integrated Freight & Logistics,1519459,18.98,-1.82%,5.25%,-2.66%,-6.06%,3.17%,-3.12%,5.12%,55.12%
 BCH,Banco de Chile,15622279050,30.93,-0.48%,Banks - Regional,180325,12.44,-0.32%,0.85%,16.76%,35.18%,36.38%,28.13%,52.07%,83.24%
@@ -734,7 +734,7 @@ GLPI,"Gaming and Leisure Properties, Inc.",12763244520,46.44,0.45%,REIT - Specia
 REG,Regency Centers Corporation,13095502060,72.14,1.59%,REIT - Retail,1079262,34.19,-1.35%,1.01%,-4.13%,-3.81%,-2.42%,21.67%,7.34%,59.89%
 TER,"Teradyne, Inc.",13112730800,81.74,6.18%,Semiconductor Equipment & Materials,3697390,23.09,0.39%,5.99%,-28.80%,-25.05%,-35.09%,-43.24%,-22.11%,26.05%
 ILMN,"Illumina, Inc.",13058167000,82.49,2.64%,Diagnostics & Research,2197809,,-2.04%,6.65%,-12.29%,-42.29%,-38.27%,-20.36%,-65.18%,-76.07%
-MORN,"Morningstar, Inc.",13055847784,309.02,1.61%,Financial Data & Stock Exchanges,169487,34.72,-0.46%,10.12%,-3.42%,-12.89%,-8.24%,3.84%,21.46%,119.16%
+MORN,"Morningstar, Inc.",13055847784,309.02,1.61%,Financial Data & com.example.Stock Exchanges,169487,34.72,-0.46%,10.12%,-3.42%,-12.89%,-8.24%,3.84%,21.46%,119.16%
 GMAB,Genmab A/S,13126950359,21.28,2.26%,Biotechnology,1389021,12.36,4.67%,3.35%,-5.88%,3.05%,1.97%,-24.00%,-28.61%,-30.28%
 WWD,"Woodward, Inc.",12999249011,218.47,3.73%,Aerospace & Defense,422951,35.29,2.47%,20.12%,18.79%,16.65%,31.28%,18.37%,118.43%,222.09%
 APG,APi Group Corporation,13157352548,46.85,2.72%,Engineering & Construction,1846203,101.85,2.03%,25.13%,17.13%,24.50%,30.25%,28.67%,170.81%,331.40%
@@ -1438,7 +1438,7 @@ AX,"Axos Financial, Inc.",4034059036,71.56,2.85%,Banks - Regional,210966,9.78,-0
 GBDC,"Golub Capital BDC, Inc.",4030450425,15.13,1.20%,Asset Management,1036464,13.27,-0.33%,4.78%,-2.76%,-2.51%,-0.20%,-6.89%,7.76%,26.40%
 HHH,Howard Hughes Holdings Inc.,3437680842,68.22,2.37%,Real Estate - Diversified,772095,13.07,-1.53%,-0.19%,-7.94%,-21.04%,-11.31%,8.94%,-15.03%,44.57%
 TDS,"Telephone and Data Systems, Inc.",3756568320,35.04,4.38%,Telecom Services,1281406,,1.48%,-4.39%,-2.23%,2.10%,2.73%,86.68%,94.56%,72.78%
-DNB,"Dun & Bradstreet Holdings, Inc.",4017699000,9.00,0.11%,Financial Data & Stock Exchanges,3289404,,-0.11%,-2.07%,-0.77%,-29.30%,-27.77%,-10.27%,-47.58%,
+DNB,"Dun & Bradstreet Holdings, Inc.",4017699000,9.00,0.11%,Financial Data & com.example.Stock Exchanges,3289404,,-0.11%,-2.07%,-0.77%,-29.30%,-27.77%,-10.27%,-47.58%,
 ODD,Oddity Tech Ltd.,4015728828,71.93,3.27%,Software - Infrastructure,1380191,41.34,11.49%,62.55%,58.61%,53.66%,71.18%,96.10%,,
 GVA,Granite Construction Incorporated,3999384432,91.44,3.86%,Engineering & Construction,808995,38.26,5.10%,14.41%,11.28%,-7.41%,4.25%,46.47%,180.92%,423.71%
 TNET,"TriNet Group, Inc.",3990030048,82.44,1.55%,Staffing & Employment Services,248030,24.54,-3.53%,6.66%,15.30%,-11.29%,-9.18%,-23.34%,6.10%,58.97%
@@ -1841,7 +1841,7 @@ VCYT,"Veracyte, Inc.",2190459362,27.97,2.98%,Diagnostics & Research,843609,68.22
 AIR,AAR Corp.,2229409650,61.75,3.33%,Aerospace & Defense,218245,,-0.32%,16.84%,-3.00%,-10.75%,0.77%,-13.43%,27.69%,220.61%
 BKE,"The Buckle, Inc.",2216723803,43.33,5.27%,Apparel Retail,1068578,11.14,4.81%,24.19%,8.03%,-16.35%,-14.72%,17.97%,34.57%,191.20%
 POWL,"Powell Industries, Inc.",2187240568,181.24,3.74%,Electrical Equipment & Parts,461922,12.74,-0.05%,-2.87%,4.41%,-33.28%,-18.23%,-9.95%,592.28%,576.02%
-SYBT,"Stock Yards Bancorp, Inc.",2184529557,74.03,0.85%,Banks - Regional,98057,17.88,-2.88%,-0.86%,4.54%,-4.82%,3.37%,58.51%,27.81%,122.97%
+SYBT,"com.example.Stock Yards Bancorp, Inc.",2184529557,74.03,0.85%,Banks - Regional,98057,17.88,-2.88%,-0.86%,4.54%,-4.82%,3.37%,58.51%,27.81%,122.97%
 LEU,Centrus Energy Corp.,2086432266,127.86,12.86%,Uranium,3199381,19.79,34.46%,83.81%,36.75%,56.98%,91.95%,166.54%,413.29%,1459.27%
 IVT,InvenTrust Properties Corp.,2178103824,28.08,2.82%,REIT - Retail,467614,122.09,0.68%,1.26%,-4.78%,-8.83%,-6.80%,15.99%,-7.96%,2452.73%
 MIRM,"Mirum Pharmaceuticals, Inc.",2173087289,43.87,-0.30%,Biotechnology,293688,,-3.24%,7.53%,-13.16%,-2.83%,6.09%,78.70%,78.48%,163.48%
@@ -2530,7 +2530,7 @@ FMBH,"First Mid Bancshares, Inc.",856887080,35.69,2.06%,Banks - Regional,72153,1
 AMWD,American Woodmark Corporation,857000619,57.68,1.66%,"Furnishings, Fixtures & Appliances",149813,8.93,-4.28%,-0.93%,-18.93%,-37.04%,-27.47%,-35.22%,11.24%,-2.57%
 PLUG,Plug Power Inc.,855231454,0.79,1.68%,Electrical Equipment & Parts,119716754,,-3.87%,-2.28%,-52.79%,-61.69%,-62.77%,-75.60%,-95.35%,-81.21%
 VTOL,Bristow Group Inc.,855201916,29.72,2.59%,Oil & Gas Equipment & Services,302140,7.62,0.47%,-0.37%,-14.62%,-20.89%,-13.35%,-17.88%,-4.44%,174.68%
-HEPS,D-Market Elektronik Hizmetler ve Ticaret A.S.,854878530,2.66,-6.01%,Internet Retail,676109,,-3.27%,-5.00%,-22.90%,-9.52%,-12.21%,58.33%,94.16%,
+HEPS,D-com.example.Market Elektronik Hizmetler ve Ticaret A.S.,854878530,2.66,-6.01%,Internet Retail,676109,,-3.27%,-5.00%,-22.90%,-9.52%,-12.21%,58.33%,94.16%,
 SKYH,Sky Harbour Group Corporation,824075197,10.86,-0.18%,Aerospace & Defense,124118,,-4.90%,-0.82%,-0.28%,-3.38%,-8.97%,-13.81%,31.80%,
 SNDX,"Syndax Pharmaceuticals, Inc.",854451675,9.93,0.81%,Biotechnology,2805673,,-6.05%,-25.51%,-36.22%,-39.82%,-24.89%,-51.04%,-34.58%,-36.71%
 NX,Quanex Building Products Corporation,858174551,18.17,4.55%,Building Products & Equipment,413740,46.59,-1.03%,10.73%,-9.65%,-41.14%,-25.04%,-44.09%,-9.06%,47.84%
@@ -2828,7 +2828,7 @@ HOV,"Hovnanian Enterprises, Inc.",646942941,97.44,7.18%,Residential Construction
 CAL,"Caleres, Inc.",564912725,16.57,3.82%,Apparel Retail,1443302,5.36,-4.11%,7.04%,0.12%,-46.69%,-28.45%,-55.93%,-39.88%,124.22%
 GNE,Genie Energy Ltd.,563752560,21.00,6.82%,Utilities - Regulated Electric,292700,36.84,8.08%,40.85%,40.66%,34.88%,34.70%,35.40%,181.50%,146.77%
 TSHA,"Taysha Gene Therapies, Inc.",559194510,2.61,-5.27%,Biotechnology,3061670,,-11.09%,48.01%,60.80%,-11.09%,50.58%,-19.60%,-0.57%,
-VLGEA,"Village Super Market, Inc.",504082355,37.90,2.99%,Grocery Stores,39064,10.41,2.40%,7.09%,18.77%,17.41%,18.85%,23.09%,61.69%,64.07%
+VLGEA,"Village Super com.example.Market, Inc.",504082355,37.90,2.99%,Grocery Stores,39064,10.41,2.40%,7.09%,18.77%,17.41%,18.85%,23.09%,61.69%,64.07%
 KALV,"KalVista Pharmaceuticals, Inc.",557809032,11.22,-2.18%,Biotechnology,672869,,-8.33%,-13.63%,3.32%,12.43%,32.47%,-0.71%,30.46%,-0.97%
 BCYC,Bicycle Therapeutics plc,555694911,8.03,-0.25%,Biotechnology,133334,,-5.64%,-4.63%,-29.06%,-60.64%,-42.64%,-65.13%,-46.47%,-54.84%
 COGT,"Cogent Biosciences, Inc.",555617280,4.88,1.24%,Biotechnology,1584041,,-8.10%,5.17%,-27.27%,-49.30%,-37.44%,-40.63%,-1.81%,132.38%
@@ -3128,7 +3128,7 @@ GCBC,"Greene County Bancorp, Inc.",380889516,22.24,1.00%,Banks - Regional,20813,
 BSRR,Sierra Bancorp,384300828,27.81,2.66%,Banks - Regional,28259,9.83,-3.17%,5.94%,-8.43%,-11.55%,-3.84%,29.29%,28.75%,42.62%
 CURI,CuriosityStream Inc.,372324162,6.54,8.10%,Broadcasting,547856,,3.65%,85.27%,142.22%,257.38%,327.45%,505.56%,313.92%,-33.27%
 ORGO,Organogenesis Holdings Inc.,376756380,2.97,2.41%,Drug Manufacturers - Specialty & Generic,875126,,-8.90%,-34.87%,-8.62%,-25.00%,-7.19%,12.93%,-47.06%,-11.08%
-VALU,"Value Line, Inc.",376542400,40.00,3.68%,Financial Data & Stock Exchanges,2006,17.54,0.63%,2.25%,-0.70%,-22.03%,-24.24%,-3.38%,-41.30%,45.46%
+VALU,"Value Line, Inc.",376542400,40.00,3.68%,Financial Data & com.example.Stock Exchanges,2006,17.54,0.63%,2.25%,-0.70%,-22.03%,-24.24%,-3.38%,-41.30%,45.46%
 NPAC,New Providence Acquisition Corp. III,,10.07,,Shell Companies,65338,,0.10%,0.20%,,,,,,
 BNED,"Barnes & Noble Education, Inc.",376294490,11.05,4.74%,Specialty Retail,378574,0.28,0.45%,5.84%,10.61%,4.74%,10.06%,-80.95%,-95.30%,-92.63%
 FTRE,Fortrea Holdings Inc.,375575000,4.15,2.22%,Biotechnology,2750969,,-11.51%,-29.90%,-72.48%,-79.94%,-77.75%,-83.76%,,
@@ -3345,7 +3345,7 @@ MPX,Marine Products Corporation,297820008,8.52,1.91%,Recreational Vehicles,28913
 SLDP,"Solid Power, Inc.",297740920,1.66,9.93%,Auto Parts,4264443,,24.81%,45.61%,37.19%,49.55%,-12.17%,-6.74%,-81.05%,
 ABEO,Abeona Therapeutics Inc.,313079004,6.12,-4.67%,Biotechnology,1547155,,-4.67%,14.82%,16.35%,1.49%,9.87%,50.74%,58.88%,-91.97%
 SOHU,Sohu.com Limited,296745498,9.87,-1.40%,Electronic Gaming & Multimedia,73600,2.67,-0.70%,-0.30%,-29.50%,-20.08%,-25.11%,-18.50%,-31.93%,36.33%
-MKTW,"MarketWise, Inc.",48236903,18.22,4.23%,Financial Data & Stock Exchanges,28772,6.05,6.30%,36.68%,49.39%,79.68%,60.53%,-36.74%,-69.01%,
+MKTW,"MarketWise, Inc.",48236903,18.22,4.23%,Financial Data & com.example.Stock Exchanges,28772,6.05,6.30%,36.68%,49.39%,79.68%,60.53%,-36.74%,-69.01%,
 PBFS,"Pioneer Bancorp, Inc.",304808049,11.79,2.34%,Banks - Regional,8956,15.31,0.26%,6.60%,-2.08%,0.08%,2.34%,16.73%,19.09%,21.55%
 LPBB,Launch Two Acquisition Corp.,296412500,10.31,,Shell Companies,687,,-0.58%,1.38%,2.69%,,3.62%,,,
 RBB,RBB Bancorp,296256330,16.70,3.53%,Banks - Regional,39634,14.40,-2.62%,5.56%,-5.01%,-31.02%,-18.50%,-10.55%,-21.45%,29.36%
@@ -4561,7 +4561,7 @@ KPLT,"Katapult Holdings, Inc.",40838130,9.00,0.56%,Software - Infrastructure,123
 DXR,Daxor Corporation,39324241,8.13,5.04%,Medical Instruments & Supplies,5458,,6.97%,3.83%,5.04%,-14.88%,5.72%,-14.56%,-34.50%,-40.89%
 CAMP,Camp4 Therapeutics Corporation,40120537,1.99,-0.50%,Biotechnology,494995,,-10.76%,-2.93%,-61.06%,-59.72%,-61.88%,,,
 QETA,Quetta Acquisition Corporation,40175859,10.70,,Shell Companies,,89.17,,-0.19%,,1.68%,1.42%,3.98%,,
-OMCC,Old Market Capital Corporation,40319260,6.02,4.29%,Credit Services,824,,-0.20%,1.14%,-3.10%,1.14%,-6.26%,-8.13%,-35.81%,3.93%
+OMCC,Old com.example.Market Capital Corporation,40319260,6.02,4.29%,Credit Services,824,,-0.20%,1.14%,-3.10%,1.14%,-6.26%,-8.13%,-35.81%,3.93%
 JRSH,"Jerash Holdings (US), Inc.",40203996,3.26,0.77%,Apparel Manufacturing,50045,,2.68%,9.60%,-10.58%,-3.41%,-4.82%,6.03%,-50.46%,-32.54%
 TURN,180 Degree Capital Corp.,39850399,3.99,-0.50%,Asset Management,32506,,-1.26%,0.13%,-0.13%,16.01%,8.58%,4.32%,-35.62%,-14.85%
 ANVS,"Annovis Bio, Inc.",39751848,2.04,3.03%,Biotechnology,243892,,-4.67%,29.94%,17.24%,-68.90%,-59.44%,-72.02%,-77.68%,-54.26%
@@ -5463,7 +5463,7 @@ DXF,Eason Technology Limited,3256,6.70,-2.19%,Credit Services,51919,,-8.72%,-1.6
 SGN,"Signing Day Sports, Inc.",3006835,0.83,31.47%,Software - Application,42751895,,36.49%,48.19%,-55.85%,-88.14%,-68.44%,-94.03%,,
 TGL,Treasure Global Inc.,3717479,1.40,4.48%,Software - Application,195718,0.00,-12.50%,-43.09%,-83.14%,-91.46%,-84.22%,-99.30%,,
 SLRX,"Salarius Pharmaceuticals, Inc.",1775862,0.83,8.35%,Biotechnology,14556,,6.31%,13.93%,-42.43%,-45.08%,-54.63%,-78.43%,-97.68%,-99.61%
-BTOG,Bit Origin Ltd,1444042,0.17,-0.65%,Financial Data & Stock Exchanges,11870696,,-3.26%,9.95%,-28.33%,-87.29%,-82.76%,-95.37%,-99.30%,-99.67%
+BTOG,Bit Origin Ltd,1444042,0.17,-0.65%,Financial Data & com.example.Stock Exchanges,11870696,,-3.26%,9.95%,-28.33%,-87.29%,-82.76%,-95.37%,-99.30%,-99.67%
 WORX,SCWorx Corp.,2474316,0.68,68.94%,Health Information Services,163284446,,45.92%,19.30%,-32.00%,-71.43%,-59.76%,-65.66%,-93.96%,-99.21%
 PCSA,"Processa Pharmaceuticals, Inc.",3171946,0.27,11.35%,Biotechnology,3942747,,5.16%,12.52%,-51.21%,-73.83%,-69.80%,-85.17%,-99.47%,-99.81%
 CNEY,CN Energy Group. Inc.,8668800,2.88,3.23%,Specialty Chemicals,100381,,2.13%,-11.87%,-43.20%,-69.48%,-63.43%,-82.37%,-99.84%,

@@ -1,9 +1,9 @@
+package com.example;
+
 import java.util.HashMap;
-import java.io.IOException;
-import java.io.File;
 
 public class User {
-    // User attributes
+    // com.example.User attributes
     private String userName;
     private int balance;
     private HashMap<String, Integer> ownedStocks; // Company, number

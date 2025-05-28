@@ -3,8 +3,10 @@ package com.example;
 // JavaFx libraries
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 // File libraries
 import java.io.IOException;
@@ -18,14 +20,53 @@ import java.util.stream.Stream;
 
 public class MainApp extends Application {
     @Override
-    public void start(Stage stage) {
-        Label label = new Label("Hello, JavaFX!");
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 1280, 900);
-        stage.setTitle("JavaFX App");
-        stage.setScene(scene);
-        stage.show();
-        // Adding user dropdown list
+    public void start(Stage primaryStage) throws Exception {
+        // Dropdown
+        ComboBox<String> comboBox = new ComboBox<>();
+        comboBox.getItems().addAll(); //Will need to add items from the userSelector function
+        comboBox.setValue("Select a user");
+
+        // Buttons
+        Button continueButton = new Button("Continue");
+        Button settingsButton = new Button("Settings");
+        Button quitButton = new Button("Quit");
+
+        // Layout
+        SceneManager.setStage(primaryStage);
+        VBox vBox = new VBox(10);
+        vBox.setStyle("-fx-background-color: #B2BEB5");
+        vBox.getChildren().addAll(comboBox, continueButton, settingsButton, quitButton);
+
+        // Setting the main scene
+        Scene mainScene = new Scene(vBox, 1280, 900);
+        primaryStage.setScene(mainScene);
+        primaryStage.setTitle("Virtual com.example.Stock Market Trading Simulator");
+        primaryStage.show();
+
+        // Continue Button Action -> So that it works
+        continueButton.setOnAction(e -> {
+            Label secondScreenLabel = new Label("");
+            Button backButton = new Button("Back");
+            VBox secondLayout = new VBox(10, secondScreenLabel, backButton);
+            Scene secondScene = new Scene(secondLayout, 1280, 900);
+            backButton.setOnAction(b -> primaryStage.setScene(mainScene));
+            primaryStage.setScene(secondScene);
+        });
+
+        // Setting Button Action -> So that it works
+        settingsButton.setOnAction(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Settings");
+            alert.setHeaderText("Settings Placeholder(temp)");
+            alert.setContentText("Setting will be able to be configured from here");
+            alert.showAndWait();
+            /// Will be wanting to at least change screen size and potentially background colour (light or dark mode)
+        });
+
+        // Quit Button Action -> So that it works
+        quitButton.setOnAction(e -> {
+            primaryStage.close();
+        });
     }
 
     /// Setup for the app
@@ -66,7 +107,14 @@ public class MainApp extends Application {
             return Collections.emptyList();
         }
     }
+
+    // Setting up the market for trading
+    private void setupMarket(){
+
+    }
+
     public static void main(String[] args) {
         launch(args);
     }
 }
+

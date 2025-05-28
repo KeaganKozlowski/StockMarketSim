@@ -1,3 +1,5 @@
+package com.example;
+
 import com.stockpredictor.prediction.PredictionEngine;
 
 public class Stock {
