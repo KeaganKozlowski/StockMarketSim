@@ -23,7 +23,10 @@ public class MainApp extends Application {
     public void start(Stage primaryStage) throws Exception {
         // Dropdown
         ComboBox<String> comboBox = new ComboBox<>();
-        comboBox.getItems().addAll(); //Will need to add items from the userSelector function
+        String[] users = userSelector(); // Adds name of all files to a list, then add those names to the dropdown
+        for (String user : users) {
+            comboBox.getItems().add(user);
+        }
         comboBox.setValue("Select a user");
 
         // Buttons
@@ -32,7 +35,7 @@ public class MainApp extends Application {
         Button quitButton = new Button("Quit");
 
         // Layout
-        SceneManager.setStage(primaryStage);
+        //SceneManager.setStage(primaryStage);
         VBox vBox = new VBox(10);
         vBox.setStyle("-fx-background-color: #B2BEB5");
         vBox.getChildren().addAll(comboBox, continueButton, settingsButton, quitButton);
@@ -48,7 +51,7 @@ public class MainApp extends Application {
             Label secondScreenLabel = new Label("");
             Button backButton = new Button("Back");
             VBox secondLayout = new VBox(10, secondScreenLabel, backButton);
-            Scene secondScene = new Scene(secondLayout, 1280, 900);
+            Scene secondScene = new Scene(secondLayout, 400, 300);
             backButton.setOnAction(b -> primaryStage.setScene(mainScene));
             primaryStage.setScene(secondScene);
         });
