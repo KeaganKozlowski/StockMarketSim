@@ -2,32 +2,49 @@ package com.example;
 
 // JavaFx libraries
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import javafx.scene.text.Font;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.binding.BooleanBinding; // Import this for boolean binding
 // File libraries
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+// Other libraries
 
 public class MainApp extends Application {
+    private Stage primaryStage;
+    private User currentUser;
     @Override
-    public void start(Stage primaryStage) throws Exception {
+    public void start(Stage stage) throws Exception {
+        this.primaryStage = stage;
+
+        // Starting Label
+        Label labelStart = new Label("Welcome to the Virtual Stock Market Trading Simulator");
+        labelStart.setFont(new Font("Arial", 20));
+
         // Dropdown
         ComboBox<String> comboBox = new ComboBox<>();
         String[] users = userSelector(); // Adds name of all files to a list, then add those names to the dropdown
         for (String user : users) {
             comboBox.getItems().add(user);
         }
-        comboBox.setValue("Select a user");
+        comboBox.setPromptText("Select user"); // Prompt text to instruct the user what to do
+        //comboBox.setValue("Create a new user"); // Default value which forces the user to create a new user, cant use or else it will overwrite the prompt text
 
         // Buttons
         Button continueButton = new Button("Continue");
@@ -38,20 +55,48 @@ public class MainApp extends Application {
         //SceneManager.setStage(primaryStage);
         VBox vBox = new VBox(10);
         vBox.setStyle("-fx-background-color: #B2BEB5");
-        vBox.getChildren().addAll(comboBox, continueButton, settingsButton, quitButton);
+        vBox.setAlignment(Pos.CENTER);
+        vBox.getChildren().addAll(
+                labelStart,
+                comboBox,
+                continueButton,
+                settingsButton,
+                quitButton
+        );
 
         // Setting the main scene
-        Scene mainScene = new Scene(vBox, 1280, 900);
+        Scene mainScene = new Scene(vBox, 1024, 768);
         primaryStage.setScene(mainScene);
-        primaryStage.setTitle("Virtual com.example.Stock Market Trading Simulator");
+        primaryStage.setTitle("Virtual Stock Market Trading Simulator");
         primaryStage.show();
+
+        // Disabling Continue button till user selects an option
+        continueButton.disableProperty().bind(
+                Bindings.createBooleanBinding(
+                        () -> comboBox.valueProperty().isNull().get(), // Condition is true if value is null, else false
+                        comboBox.valueProperty() // Observable property that the binding depends on
+                )
+        );
 
         // Continue Button Action -> So that it works
         continueButton.setOnAction(e -> {
+            String selectedUser = comboBox.getValue().replace(".txt",""); // Replacing the file extension as the user doesn't need to see that
+            System.out.println(selectedUser);
+            // Initializing the current object
+            if (selectedUser.equals("test")) { // Admin user for testing purposes
+                this.currentUser = new User("test");
+            } else if (selectedUser.equals("Create new user")) {
+                this.currentUser = new User("newUser");
+            } else {
+                // Read the file to get values to enter into User account
+                List<String> data = readUserFile(selectedUser);
+                this.currentUser = new User(data.get(0), Integer.parseInt(data.get(1)), data.get(2), data.get(3)); // When you read from a file all data will be of type string, so need to declare it
+            }
+            this.currentUser.showUserInformation();
             Label secondScreenLabel = new Label("");
             Button backButton = new Button("Back");
             VBox secondLayout = new VBox(10, secondScreenLabel, backButton);
-            Scene secondScene = new Scene(secondLayout, 400, 300);
+            Scene secondScene = new Scene(secondLayout, 1024, 768);
             backButton.setOnAction(b -> primaryStage.setScene(mainScene));
             primaryStage.setScene(secondScene);
         });
@@ -107,6 +152,20 @@ public class MainApp extends Application {
                     .collect(Collectors.toList());
         } catch (SecurityException | IOException e){
             System.err.println("Permission denied for directory");
+            return Collections.emptyList();
+        }
+    }
+
+    // Read the user's file
+    private List<String> readUserFile(String fileName){
+        String path = "src/main/resources/users/" + fileName + ".txt";
+        Path filePath = Paths.get(path);
+        try {
+            List<String> data = Files.readAllLines(filePath);
+            return data;
+        } catch (IOException e){
+            System.err.println("Error reading file" + e.getMessage());
+            e.printStackTrace();
             return Collections.emptyList();
         }
     }
