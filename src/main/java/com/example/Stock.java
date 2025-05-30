@@ -6,7 +6,7 @@ import java.util.ArrayList;
 public class Stock {
     private String symbol;
     private String name;
-    private int marketCap;
+    private long marketCap;
     private double price;
     private double dailyChange;
     private String industry;
@@ -14,7 +14,7 @@ public class Stock {
     private PredictionEngine predictionEngine;
     private ArrayList<Double> allPrices;
 
-    public Stock(String symbol, String company, int marketCap,  double price, double dailyChange, String industry, int volume) {
+    public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume) {
         this.symbol = symbol;
         this.name = company;
         this.marketCap = marketCap;

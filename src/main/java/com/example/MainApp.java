@@ -99,6 +99,8 @@ public class MainApp extends Application {
             Scene secondScene = new Scene(secondLayout, 1024, 768);
             backButton.setOnAction(b -> primaryStage.setScene(mainScene));
             primaryStage.setScene(secondScene);
+            // Setting up the market when you load into a user's profile
+            setupMarket();
         });
 
         // Setting Button Action -> So that it works
@@ -172,6 +174,7 @@ public class MainApp extends Application {
     // Setting up the market for trading
     private void setupMarket(){
         Market currentMarket = new Market();
+        currentMarket.showStocks();
     }
 
     public static void main(String[] args) {

@@ -10,6 +10,7 @@ repositories {
 dependencies {
     implementation "org.openjfx:javafx-controls:21.0.2"
     implementation "org.openjfx:javafx-fxml:21.0.2"
+    implementation "org.apache.commons:commons-csv:1.10.0"
 }
 
 javafx {
