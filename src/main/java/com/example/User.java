@@ -1,6 +1,11 @@
 package com.example;
 
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
+import java.nio.file.*;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 public class User {
     // User attributes
@@ -9,6 +14,7 @@ public class User {
     private HashMap<String, Integer> ownedStocks; // Company, number
     private int portfolioValue;
     private String[] transactionHistory;
+    private Boolean isNewUser;
 
     public User(String userName, int balance, String stocks, String tranactions){ // Used for loading data from a file
         // Adding username to the user
@@ -30,7 +36,8 @@ public class User {
         this.portfolioValue = calculatePortfolioValue();
         // Adding transaction history
         this.transactionHistory = tranactions.split(",");
-
+        // Not new user
+        this.isNewUser = false;
     }
 
     public User(String userName){ // Used for creating users
@@ -40,6 +47,8 @@ public class User {
         this.balance = 100000; // Same as default value on investopedia
         // Adding stocks owned
         this.ownedStocks = new HashMap<>(); // At this time they own no stocks
+        // Setting a variable so that if need I can create a file at later time, is new user
+        this.isNewUser = true;
     }
 
     public void showTransactionHistory(){
@@ -85,6 +94,26 @@ public class User {
             System.out.println("You need to change your name"); // Temp this will bring up an alert that will allow them to change their name
         } else {
             ; // This option will only work if the user has changed their name
+            if (isNewUser){ // Creates data file
+                List<String> lines = new ArrayList<>();
+                String dirPath = "src/main/resources/users";
+                String fileName = this.userName + ".txt";
+                Path filePath = Paths.get(dirPath, fileName);
+
+                try {
+                    Files.createDirectories(filePath.getParent());
+                } catch (IOException e){
+                    System.err.println("Something has gone wrong here" + e.getMessage());
+                } catch (SecurityException e){
+                    System.err.println("Something has gone wrong here" + e.getMessage());
+                    e.printStackTrace();
+                }
+            } else { // Accesses data file as it already exists
+                List<String> lines = new ArrayList<>();
+                String path = "src/main/resources/users/" + this.userName + ".txt";
+                Path actualPath = Paths.get(path);
+
+            }
         }
     }
 

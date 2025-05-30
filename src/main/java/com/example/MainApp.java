@@ -125,10 +125,9 @@ public class MainApp extends Application {
         String[] unloadedUsers = new String[length + 1]; // Place to store dedicated users
         unloadedUsers[length] = "Create new user";
         if (length > 0) {
+            int i = 0;
             for (String user : users) {
-                for (int i = 0; i < length; i++) {
-                    unloadedUsers[i] = user;
-                }
+                unloadedUsers[i++] = user;
             }
         }
         return unloadedUsers;
@@ -172,7 +171,7 @@ public class MainApp extends Application {
 
     // Setting up the market for trading
     private void setupMarket(){
-
+        Market currentMarket = new Market();
     }
 
     public static void main(String[] args) {

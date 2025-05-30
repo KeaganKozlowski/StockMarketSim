@@ -10,23 +10,23 @@ import java.util.ArrayList;
 //Main Body
 public class Market {
     private ArrayList<Stock> stocks;
-    private Market(){
-        stocks = createStocks();
+    public Market(){
+        this.stocks = createStocks();
     }
 
     // Reading stocks from list and creating stocks to be added to list
-    private void readFile(){
+    public void readFile(){
 
     }
 
     // Reading stocks from list and creating stocks to be added to list
-    private ArrayList<Stock> createStocks(){
+    public ArrayList<Stock> createStocks(){
         ArrayList<Stock> stocks = new ArrayList<>();
 
         return stocks;
     }
 
-    private void showStocks(){
+    public void showStocks(){
         for (Stock stock : stocks){
             stock.displayInformation();
         }

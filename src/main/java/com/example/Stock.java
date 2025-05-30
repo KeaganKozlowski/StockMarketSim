@@ -1,6 +1,7 @@
 package com.example;
 
 import com.stockpredictor.prediction.PredictionEngine;
+import java.util.ArrayList;
 
 public class Stock {
     private String symbol;
@@ -11,8 +12,9 @@ public class Stock {
     private String industry;
     private int volume;
     private PredictionEngine predictionEngine;
+    private ArrayList<Double> allPrices;
 
-    private Stock(String symbol, String company, int marketCap,  double price, double dailyChange, String industry, int volume) {
+    public Stock(String symbol, String company, int marketCap,  double price, double dailyChange, String industry, int volume) {
         this.symbol = symbol;
         this.name = company;
         this.marketCap = marketCap;
@@ -23,23 +25,24 @@ public class Stock {
         this.predictionEngine = new PredictionEngine(this.symbol, this.name, this.price, this.dailyChange, this.volume);
     }
 
-    private void updatePrice(){
+    public void updatePrice(double newPrice){
+        price += newPrice;
+        allPrices.add(newPrice); // Allows me to keep track of all prices so that it is easier to plot
+    }
+
+    public void updateDailyChange(){
         ;
     }
 
-    private void updateDailyChange(){
-        ;
-    }
-
-    private void sellStock(int quantity){
+    public void sellStock(int quantity){
         this.volume -= quantity;
     }
 
-    private void buyBackStock(int quantity){
+    public void buyBackStock(int quantity){
         this.volume += quantity;
     }
 
-    private void showVolume(){
+    public void showVolume(){
         System.out.println("This is the current volume of the " + this.name + " stock = " + this.volume);
     }
 
