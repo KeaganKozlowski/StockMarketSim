@@ -29,6 +29,7 @@ import java.util.stream.Stream;
 public class MainApp extends Application {
     private Stage primaryStage;
     private User currentUser;
+    private Market currentMarket;
     @Override
     public void start(Stage stage) throws Exception {
         this.primaryStage = stage;
@@ -173,12 +174,15 @@ public class MainApp extends Application {
 
     // Setting up the market for trading
     private void setupMarket(){
-        Market currentMarket = new Market();
-        currentMarket.showStocks();
+        this.currentMarket = new Market(); // Works now
+        //currentMarket.showStocks(); -> Cluttering up my terminal
     }
 
     public static void main(String[] args) {
         launch(args);
     }
+
+    // Adding ability to search through market for specific stock
+
 }
 

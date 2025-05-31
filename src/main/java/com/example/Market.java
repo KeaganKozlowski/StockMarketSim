@@ -23,6 +23,7 @@ public class Market {
     // Reading stocks from list and creating stocks to be added to list
     public ArrayList<Stock> createStocks(){
         ArrayList<Stock> stocks = new ArrayList<>();
+        ArrayList<StockChange> stockChanges = new ArrayList<>();
         String path = "src/main/resources/history/AllStocksHistory.csv";
         try (Reader in = new FileReader(path)){
             CSVParser csvParser = new CSVParser(in, CSVFormat.DEFAULT);
@@ -145,6 +146,8 @@ public class Market {
 
                     // Creating the stock for the company
                     stocks.add(new Stock(symbol, company, marketCap, price, change, industry, volume));
+                    // Creating stock data so that it can be used to generate graphs
+                    stockChanges.add(new StockChange(price ,changeWeek, changeMonth, changeThreeMonths, changeSixMonths, changeInterim, changeYear, changeThreeYears, changeFiveYears));
                 } else {
                     count++;
                 }
@@ -207,7 +210,12 @@ public class Market {
         for (Stock stock : stocks){
             stock.displayInformation();
         }
+        System.out.println(stocks);
+        System.out.println(stocks.size());
     }
 
+    public void generateStockGraphFromData(StockChange stockChange){
+        ;
+    }
 
 }
