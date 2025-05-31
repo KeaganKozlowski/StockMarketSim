@@ -29,24 +29,120 @@ public class Market {
             int count = 1;
             for (CSVRecord record : csvParser){
                 if (count > 1) {
-                    // For each company taking the following information
-                    String symbol = record.get(0);
-                    String company = record.get(1);
-                    String nonNumericMarketCap = record.get(2);
-                    long marketCap = convertNonNumeric(nonNumericMarketCap);
-                    double price = Double.parseDouble(record.get(3));
-                    double change = Double.parseDouble(record.get(4).replace("%",""));
-                    String industry = record.get(5);
-                    int volume = Integer.parseInt(record.get(6));
-                    double priceEarnings = Double.parseDouble(record.get(7));
-                    double changeWeek = Double.parseDouble(record.get(8).replace("%",""));
-                    double changeMonth = Double.parseDouble(record.get(9).replace("%",""));
-                    double changeThreeMonths = Double.parseDouble(record.get(10).replace("%",""));
-                    double changeSixMonths = Double.parseDouble(record.get(11).replace("%",""));
-                    double changeInterim = Double.parseDouble(record.get(12).replace("%",""));
-                    double changeYear = Double.parseDouble(record.get(13).replace("%",""));
-                    double changeThreeYears = Double.parseDouble(record.get(14).replace("%",""));
-                    double changeFiveYears = Double.parseDouble(record.get(15).replace("%",""));
+                    // For each company taking the following information, need to add in checking if change is null
+                    String symbol = record.get(0); // Cant be null - done need to check
+                    String company = record.get(1); // Cant be null - done need to check
+                    long marketCap = convertNonNumeric(checkNullLong(record.get(2))); // Using checkNullLong function
+                    double price = checkNullDouble(record.get(3)); // Using checkNullDouble function
+                    double change = checkNullDouble(record.get(4)); // Using checkNullDouble function
+                    String industry = record.get(5); // If a string is empty I am going to replace with null, so not to mess up later sections of my code
+                    int volume = checkNullInteger(record.get(6)); // Using checkNullInteger function
+                    double priceEarnings = checkNullDouble(record.get(7)); // Using checkNullDouble function
+
+                    // Will keep these as variable declarations, so I don't need to define it
+                    double changeWeek; // 8
+                    double changeMonth; // 9
+                    double changeThreeMonths; // 10
+                    double changeSixMonths; // 11
+                    double changeInterim; // 12
+                    double changeYear; // 13
+                    double changeThreeYears; // 14
+                    double changeFiveYears; // 15
+
+                    // Any variable that is of type data will be run through the checkNull function
+                    /// All change function for predetermined time increments will be in reverse order
+                    /// Will also introduce new variable so that if it is randomly missing will just become previous
+                    boolean previousElement = false; // Done need to use current boolean as that will be done by if statement
+                    if (record.get(15) == null || record.get(15).isEmpty()){ // Checking 5 years is null
+                        // Not possible for this is to have a previous
+                        changeFiveYears = 0.0;
+                        previousElement = true;
+                    } else {
+                        changeFiveYears = Double.parseDouble(record.get(15).replace("%",""));
+                    }
+
+                    if (record.get(14) == null || record.get(14).isEmpty()){
+                        if (previousElement){
+                            changeThreeYears = 0.0;
+                        } else {
+                            changeThreeYears = changeFiveYears;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeThreeYears = Double.parseDouble(record.get(14).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(13) == null || record.get(13).isEmpty()){
+                        if (previousElement){
+                            changeYear = 0.0;
+                        } else {
+                            changeYear = changeThreeYears;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeYear = Double.parseDouble(record.get(13).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(12) == null || record.get(12).isEmpty()){
+                        if (previousElement){
+                            changeInterim = 0.0;
+                        } else {
+                            changeInterim = changeYear;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeInterim = Double.parseDouble(record.get(12).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(11) == null || record.get(11).isEmpty()){
+                        if (previousElement){
+                            changeSixMonths = 0.0;
+                        } else {
+                            changeSixMonths = changeInterim;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeSixMonths = Double.parseDouble(record.get(11).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(10) == null || record.get(10).isEmpty()){
+                        if (previousElement){
+                            changeThreeMonths = 0.0;
+                        } else {
+                            changeThreeMonths = changeSixMonths;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeThreeMonths = Double.parseDouble(record.get(10).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(9) == null || record.get(9).isEmpty()){
+                        if (previousElement){
+                            changeMonth = 0.0;
+                        } else {
+                            changeMonth = changeThreeMonths;
+                        }
+                        previousElement = true;
+                    } else {
+                        changeMonth = Double.parseDouble(record.get(9).replace("%",""));
+                        previousElement = false;
+                    }
+
+                    if (record.get(8) == null || record.get(8).isEmpty()){
+                        if (previousElement){
+                            changeWeek = 0.0;
+                        } else {
+                            changeWeek = changeMonth;
+                        }
+                    } else {
+                        changeWeek = Double.parseDouble(record.get(8).replace("%",""));
+                    }
+
                     // Creating the stock for the company
                     stocks.add(new Stock(symbol, company, marketCap, price, change, industry, volume));
                 } else {
@@ -61,9 +157,34 @@ public class Market {
         return stocks;
     }
 
+    private double checkNullDouble(String change){
+        if (change == null || change.isEmpty()){ // Making sure the current element is not Null or empty, else returning 0
+            return 0.00;
+        } else {
+            return Double.parseDouble(change.replace("%",""));
+        }
+    }
+
+    private String checkNullLong(String marketCap){
+        if (marketCap == null || marketCap.isEmpty()){
+            return "0";
+        } else {
+            return marketCap;
+        }
+    }
+
+    private int checkNullInteger(String volume){
+        if (volume == null || volume.isEmpty()){
+            return 0;
+        } else {
+            return Integer.parseInt(volume);
+        }
+    }
+
     private long convertNonNumeric(String nonNumeric) throws NumberFormatException{
         if (nonNumeric == null || nonNumeric.trim().isEmpty()){
             throw new NumberFormatException("Input is not a valid non-numeric value");
+
         }
         double doubleValue;
         try {
