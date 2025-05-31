@@ -99,15 +99,20 @@ public class User {
                 String dirPath = "src/main/resources/users";
                 String fileName = this.userName + ".txt";
                 Path filePath = Paths.get(dirPath, fileName);
-
                 try {
                     Files.createDirectories(filePath.getParent());
+                    Files.createFile(filePath);
                 } catch (IOException e){
                     System.err.println("Something has gone wrong here" + e.getMessage());
                 } catch (SecurityException e){
                     System.err.println("Something has gone wrong here" + e.getMessage());
                     e.printStackTrace();
                 }
+                // Access data file that has just been created and write to it
+                String path = "src/main/resources/users/" + this.userName + ".txt";
+                Path actualPath = Paths.get(path);
+
+
             } else { // Accesses data file as it already exists
                 List<String> lines = new ArrayList<>();
                 String path = "src/main/resources/users/" + this.userName + ".txt";
