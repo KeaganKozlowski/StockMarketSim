@@ -56,12 +56,16 @@ public class StockChange {
         return ((change/100 + 1) * originalPrice);
     }
 
+    public void showChange(){
+        System.out.println(initalDataPointsList());
+    }
+
     // Testing that graph works
     /*
     public static void main(String[] args) {
         StockChange stock = new StockChange(460.69, 0.55, 17.57, 15.25, 7.64, 9.3, 7.1, 73.26, 153.73);
-        stock.plotInitialDataGraph();*/
-    }
+        stock.plotInitialDataGraph();
+    }*/
 }
 
 
