@@ -8,9 +8,17 @@ repositories {
 }
 
 dependencies {
+    // JavaFX Modules
     implementation "org.openjfx:javafx-controls:21.0.2"
     implementation "org.openjfx:javafx-fxml:21.0.2"
+    // CVS reader Modules
     implementation "org.apache.commons:commons-csv:1.10.0"
+    // Jackson Modules
+    implementation "com.fasterxml.jackson.core:jackson-databind:2.16.1"
+    implementation "com.fasterxml.jackson.core:jackson-core:2.16.1"
+    implementation "com.fasterxml.jackson.core:jackson-annotations:2.16.1"
+    // Virtual Environment Library Support Module
+    implementation "io.github.cdimascio:dotenv-java:3.0.0"
 }
 
 javafx {
