@@ -10,13 +10,13 @@ import java.nio.charset.StandardCharsets;
 public class User {
     // User attributes
     private String userName;
-    private int balance;
+    private double balance;
     private HashMap<String, Integer> ownedStocks; // Company, number
-    private int portfolioValue;
+    private double portfolioValue;
     private String[] transactionHistory;
     private Boolean isNewUser;
 
-    public User(String userName, int balance, String stocks, String tranactions){ // Used for loading data from a file
+    public User(String userName, double balance, String stocks, String tranactions){ // Used for loading data from a file
         // Adding username to the user
         this.userName = userName;
         // Setting balance
@@ -57,7 +57,7 @@ public class User {
         }
     }
 
-    public int calculatePortfolioValue(){
+    public double calculatePortfolioValue(){
         return this.balance;
     }
 
@@ -88,6 +88,18 @@ public class User {
         this.userName = newName;
     }
 
+    // ArrayList that contains save file information for easy load
+    private List<String> saveLines(){
+        List<String> lines = new ArrayList<>();
+        // Converting any data types needed
+
+
+        // Adding to lines
+        lines.add(this.userName);
+        return lines;
+    }
+
+
     // When closing the app will save the following data to a file
     public void savingData(){
         if (this.userName.equals("newUser")){
@@ -95,7 +107,7 @@ public class User {
         } else {
             ; // This option will only work if the user has changed their name
             if (isNewUser){ // Creates data file
-                List<String> lines = new ArrayList<>();
+                List<String> lines = saveLines();
                 String dirPath = "src/main/resources/users";
                 String fileName = this.userName + ".txt";
                 Path filePath = Paths.get(dirPath, fileName);
@@ -109,12 +121,13 @@ public class User {
                     e.printStackTrace();
                 }
                 // Access data file that has just been created and write to it
-                String path = "src/main/resources/users/" + this.userName + ".txt";
+                String path = "src/main/resources/users/" + fileName;
                 Path actualPath = Paths.get(path);
 
 
             } else { // Accesses data file as it already exists
-                List<String> lines = new ArrayList<>();
+                List<String> lines = saveLines();
+                // Adding content to lines
                 String path = "src/main/resources/users/" + this.userName + ".txt";
                 Path actualPath = Paths.get(path);
 

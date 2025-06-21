@@ -16,6 +16,7 @@ import java.util.Collections;
 //Main Body
 public class Market {
     private ArrayList<Stock> stocks;
+    private ArrayList<StockChange> stockChanges;
     public Market(){
         this.stocks = createStocks();
     }

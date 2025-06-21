@@ -49,10 +49,14 @@ public class FinnhubAPI {
             HttpResponse<String> quoteResponse = client.send(quoteRequest, HttpResponse.BodyHandlers.ofString());
 
             if (quoteResponse.statusCode() != 200) {
-                JsonNode node = mapper.readTree(quoteResponse.body());
-
+                JsonNode node = mapper.readTree(quoteResponse.body()); // Current stock json
+                System.out.println("Current price (c): " + node.get("c").asDouble());
+                System.out.println("High price (h)" + node.get("h").asDouble());
+                System.out.println("Low price (l)" + node.get("l").asDouble());
+                System.out.println("Open price (o)" + node.get("o").asDouble());
+                System.out.println("Previous close price (pc)" + node.get("pc").asDouble());
             } else {
-                System.err.println("Failed to retrieve quote for" + quoteSymbol);
+                System.err.println("Failed to retrieve quote for " + quoteSymbol);
                 System.err.println("Response body" + quoteResponse.body());
             }
         } catch (java.net.ConnectException e) {
@@ -72,6 +76,6 @@ public class FinnhubAPI {
 
     // Using this for testing purposes
     public static void main(String[] args) {
-
+        FinnhubAPI test1 = new FinnhubAPI("APPL");
     }
 }
