@@ -92,7 +92,7 @@ public class User {
     private List<String> saveLines(){
         List<String> lines = new ArrayList<>();
         // Converting any data types needed
-
+        
 
         // Adding to lines
         lines.add(this.userName);
