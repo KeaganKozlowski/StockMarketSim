@@ -31,8 +31,11 @@ public class FinnhubAPI {
         this.apiKey = dotenv.get("FINNHUB_API_KEY");
         this.url = "https://finnhub.io/api/v1";
         this.stockSymbol = stockSymbol;
+    }
 
-
+    private List<Object> fetchStockQuote() {
+        // Declaration to store data
+        List<Object> data = new ArrayList<>();
         // Setting up the HTTP client
         HttpClient client = HttpClient.newHttpClient();
         // ObjectMapper for JSON parsing
@@ -48,7 +51,7 @@ public class FinnhubAPI {
                     .build();
             HttpResponse<String> quoteResponse = client.send(quoteRequest, HttpResponse.BodyHandlers.ofString());
 
-            if (quoteResponse.statusCode() != 200) {
+            if (quoteResponse.statusCode() == 200) { //Check if the request has been properly received
                 JsonNode node = mapper.readTree(quoteResponse.body()); // Current stock json
                 System.out.println("Current price (c): " + node.get("c").asDouble());
                 System.out.println("High price (h)" + node.get("h").asDouble());
@@ -72,10 +75,16 @@ public class FinnhubAPI {
             System.err.println("An unexpected error occurred: " + e.getMessage());
             e.printStackTrace();
         }
+        return data;
+    }
+
+    public List<Object> getStockData() { //Getter
+        this.stockData = fetchStockQuote();
+        return this.stockData;
     }
 
     // Using this for testing purposes
     public static void main(String[] args) {
-        FinnhubAPI test1 = new FinnhubAPI("APPL");
+        FinnhubAPI test1 = new FinnhubAPI("AAPL"); //When it comes to it, I'll actually call the constructor
     }
-}
+} // Note implement pojo instead of current list

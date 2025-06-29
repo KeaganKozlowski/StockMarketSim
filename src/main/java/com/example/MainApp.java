@@ -32,6 +32,9 @@ public class MainApp extends Application {
     private Market currentMarket;
     @Override
     public void start(Stage stage) throws Exception {
+        // Calling scripts that load and retrieve data from DB as soon as app starts
+
+
         this.primaryStage = stage;
 
         // Starting Label
@@ -176,6 +179,14 @@ public class MainApp extends Application {
     private void setupMarket(){
         this.currentMarket = new Market(); // Works now
         //currentMarket.showStocks(); -> Cluttering up my terminal
+    }
+
+    private void retrieveData(){
+
+    }
+
+    private void loadData(){
+        
     }
 
     public static void main(String[] args) {
