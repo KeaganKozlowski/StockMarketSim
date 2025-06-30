@@ -121,6 +121,8 @@ public class MainApp extends Application {
         quitButton.setOnAction(e -> {
             primaryStage.close();
         });
+
+        // Creating secondary profile/next stage screen
     }
 
     /// Setup for the app
