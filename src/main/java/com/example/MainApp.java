@@ -123,6 +123,7 @@ public class MainApp extends Application {
         });
 
         // Creating secondary profile/next stage screen
+        
     }
 
     /// Setup for the app
