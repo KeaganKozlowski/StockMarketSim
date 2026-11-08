@@ -27,5 +27,6 @@ javafx {
 }
 
 application {
-    mainClass = "src/main/java/com/example/MainApp.java"
+    //mainClass = "src/main/java/com/example/MainApp.java"
+    mainClass = "com.example.MainApp"
 }

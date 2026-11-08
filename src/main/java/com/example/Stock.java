@@ -1,6 +1,7 @@
 package com.example;
 
 import com.stockpredictor.prediction.PredictionEngine;
+import com.greedy_algo.main.Greedy;
 import java.util.ArrayList;
 
 public class Stock {
@@ -12,6 +13,7 @@ public class Stock {
     private String industry;
     private int volume;
     private PredictionEngine predictionEngine;
+    private Greedy greedyPrediction;
     private ArrayList<Double> allPrices;
 
     public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume) {
