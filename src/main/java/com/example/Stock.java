@@ -24,7 +24,9 @@ public class Stock {
         this.dailyChange = dailyChange;
         this.industry = industry;
         this.volume = volume;
-        this.predictionEngine = new PredictionEngine(this.symbol, this.name, this.price, this.dailyChange, this.volume);
+        this.allprices = new ArrayList();
+        //this.predictionEngine = new PredictionEngine(this.symbol, this.name, this.price, this.dailyChange, this.volume);
+        this.greedyPrediction = new Greedy(this.allprices);
     }
 
     public void updatePrice(double newPrice){
@@ -33,7 +35,7 @@ public class Stock {
     }
 
     public void updateDailyChange(){
-        ;
+        updatePrice(this.greedyPrediction.getNewStockPrice());
     }
 
     public void sellStock(int quantity){
