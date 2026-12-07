@@ -24,7 +24,7 @@ public class Stock {
         this.dailyChange = dailyChange;
         this.industry = industry;
         this.volume = volume;
-        this.allprices = new ArrayList();
+        this.allprices = new ArrayList()<Double>;
         //this.predictionEngine = new PredictionEngine(this.symbol, this.name, this.price, this.dailyChange, this.volume);
         this.greedyPrediction = new Greedy(this.allprices);
     }
