@@ -9,6 +9,9 @@ import org.apache.commons.csv.CSVRecord;
 ///Internal
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
@@ -19,6 +22,7 @@ import com.example.pricemodel.*;
 //Main Body
 public class Market {
     private final ArrayList<Stock> stocks;
+    private final Map<String, Stock> bySymbol = new HashMap<>();
     private final PriceModel priceModel;
 
     public Market(){
@@ -26,12 +30,24 @@ public class Market {
     }
 
     public Market(PriceModel priceModel){
+        this(createStocks(), priceModel);
+    }
+
+    // Will be used by tests
+    public Market(List<Stock> stocks, PriceModel priceModel){
+        this.stocks = new ArrayList<>(stocks);
         this.priceModel = priceModel;
-        this.stocks = createStocks();
+        for (Stock stock: stocks){
+            bySymbol.put(stock.getSymbol(), stock);
+        }
+    }
+
+    public Optional<Stock> findStock(String symbol){
+        return Optional.ofNullable(bySymbol.get(symbol));
     }
 
     // Reading stocks from list and creating stocks to be added to list
-    public ArrayList<Stock> createStocks(){
+    public static ArrayList<Stock> createStocks(){
         ArrayList<Stock> stocks = new ArrayList<>();
         String path = "src/main/resources/history/AllStocksHistory.csv";
         try (Reader in = new FileReader(path)){
@@ -167,7 +183,7 @@ public class Market {
         return stocks;
     }
 
-    private double checkNullDouble(String change){
+    private static double checkNullDouble(String change){
         if (change == null || change.isEmpty()){ // Making sure the current element is not Null or empty, else returning 0
             return 0.00;
         } else {
@@ -175,7 +191,7 @@ public class Market {
         }
     }
 
-    private String checkNullLong(String marketCap){
+    private static String checkNullLong(String marketCap){
         if (marketCap == null || marketCap.isEmpty()){
             return "0";
         } else {
@@ -183,7 +199,7 @@ public class Market {
         }
     }
 
-    private int checkNullInteger(String volume){
+    private static int checkNullInteger(String volume){
         if (volume == null || volume.isEmpty()){
             return 0;
         } else {
@@ -191,7 +207,7 @@ public class Market {
         }
     }
 
-    private long convertNonNumeric(String nonNumeric) throws NumberFormatException{
+    private static long convertNonNumeric(String nonNumeric) throws NumberFormatException{
         if (nonNumeric == null || nonNumeric.trim().isEmpty()){
             throw new NumberFormatException("Input is not a valid non-numeric value");
 

@@ -6,8 +6,6 @@ import javafx.beans.binding.Bindings;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.scene.text.Font;
@@ -94,7 +92,7 @@ public class MainApp extends Application {
             } else {
                 // Read the file to get values to enter into User account
                 List<String> data = readUserFile(selectedUser);
-                this.currentUser = new User(data.get(0), Integer.parseInt(data.get(1)), data.get(2), data.get(3)); // When you read from a file all data will be of type string, so need to declare it
+                this.currentUser = new User(data.get(0), Double.parseDouble(data.get(1))); // When you read from a file all data will be of type string, so need to declare it
             }
             this.currentUser.showUserInformation();
             Label secondScreenLabel = new Label("");
