@@ -6,7 +6,7 @@ A desktop stock market trading simulator built with Java and JavaFX. Create a pr
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 
-> **v1.0 released.** Fully playable: trading, live charts, portfolio tracking and saved profiles, each with its own persistent market. See the [Roadmap](#roadmap) for what's planned for v2.0.
+> **v1.0 released.** Fully playable: trading, live charts, portfolio tracking and saved profiles, each with its own persistent market. See the [Roadmap](#roadmap) for what's coming in v1.1 onwards.
 
 ---
 
@@ -33,7 +33,11 @@ A desktop stock market trading simulator built with Java and JavaFX. Create a pr
   - [Market data](#market-data)
   - [Roadmap](#roadmap)
     - [v1.0: the core simulator ✅](#v10-the-core-simulator-)
-    - [v2.0: planned](#v20-planned)
+    - [v1.1: Settings](#v11-settings)
+    - [v1.2: Limit order book and matching engine](#v12-limit-order-book-and-matching-engine)
+    - [v1.3: LSTM price model](#v13-lstm-price-model)
+    - [v1.4: Choose the price model](#v14-choose-the-price-model)
+    - [v2.0: Live data and leaderboards](#v20-live-data-and-leaderboards)
   - [Contributing](#contributing)
   - [License](#license)
   - [Author](#author)
@@ -46,7 +50,7 @@ StockMarketSim lets you practise trading without risking real money. Each profil
 
 Every profile has its **own market**. Prices carry on from where you left off each time you log in, independently of any other profile.
 
-Prices are driven by a pluggable **price model**. The current model is a volatility-scaled random walk, and an LSTM model is planned for v2.0 (see [Price model](#price-model)).
+Prices are driven by a pluggable **price model**. The current model is a volatility-scaled random walk. An LSTM model is planned for v1.3, and v1.4 will let you choose between them (see [Price model](#price-model)).
 
 ## Features
 
@@ -62,11 +66,12 @@ Prices are driven by a pluggable **price model**. The current model is a volatil
 | Profiles saved between sessions (JSON, autosave) | ✅ Done |
 | Each profile has its own persistent market | ✅ Done |
 | Dark theme (AtlantaFX) | ✅ Done |
-| Settings: window size, light/dark theme | 📋 Planned (v2.0) |
-| Choose the price model (random walk or LSTM) | 📋 Planned (v2.0) |
-| LSTM price model | 📋 Planned (v2.0) |
-| Limit order book and matching engine | 📋 Planned (v2.0) |
+| Settings: window size, light/dark theme, simulation speed | 📋 Planned (v1.1) |
+| Limit order book and matching engine | 📋 Planned (v1.2) |
+| LSTM price model | 📋 Planned (v1.3) |
+| Choose the price model (random walk or LSTM) | 📋 Planned (v1.4) |
 | Live market data | 📋 Planned (v2.0) |
+| Local leaderboards (random walk and live data) | 📋 Planned (v2.0) |
 
 ✅ Done · 📋 Planned
 
@@ -267,11 +272,9 @@ It's the standard baseline model for stock prices:
 
 ### Planned: LSTM price model
 
-The next major step is an `LstmModel` that implements the same `PriceModel` interface, trained on 5 years of historical price data.
+v1.3 adds an `LstmModel` that implements the same `PriceModel` interface, trained on 5 years of daily price data. The random walk stays as a baseline to compare the LSTM against.
 
-Because of the interface, swapping it in is a one-line change in `MainApp`. The random walk stays as a baseline to compare the LSTM against.
-
-In v2.0 you'll be able to choose which model drives prices from the settings screen. Because both implement `PriceModel`, the rest of the app doesn't need to change.
+v1.4 then lets you choose which model drives each profile's market. Because both implement `PriceModel`, the rest of the app doesn't need to change.
 
 ## Market data
 
@@ -285,6 +288,8 @@ The market is loaded from a snapshot of 5,484 US-listed stocks taken on **28 May
 
 ## Roadmap
 
+Versions follow IBM's VRMF scheme (Version.Release.Modification.Fix).
+
 ### v1.0: the core simulator ✅
 
 Released. Built in five phases:
@@ -295,23 +300,43 @@ Released. Built in five phases:
 - **Phase 3: Saving.** Crash-safe, versioned JSON saves, with each profile keeping its own persistent market.
 - **Phase 4: Release.** CI passing on every push, unused code removed, final bug sweep, v1.0 tagged.
 
-### v2.0: planned
+### v1.1: Settings
 
-**Settings**
-- [ ] Settings screen
-- [ ] Window size
+- [ ] Settings screen, opened from the login screen and the top bar
+- [ ] Window size presets, and remember the last size
 - [ ] Light/dark theme
-- [ ] Choose the price model: random walk or LSTM
-- [ ] Settings saved between sessions
+- [ ] Simulation speed (e.g. 1×, 2×, 5×)
+- [ ] Settings saved in `~/.stockmarketsim/settings.json`
 
-**Simulation**
-- [ ] LSTM price model behind the existing `PriceModel` interface, trained on 5 years of historical prices
-- [ ] Limit order book and matching engine, with simulated trading agents placing orders
+### v1.2: Limit order book and matching engine
+
+- [ ] Limit and market orders
+- [ ] Order book per stock, showing bids and asks
+- [ ] Matching engine with price-time priority
+- [ ] Simulated trading agents placing orders
+- [ ] Prices set by trades rather than directly by a model
+
+### v1.3: LSTM price model
+
+- [ ] Dataset: 5 years of daily prices
+- [ ] Train an LSTM in Python and export it to ONNX
+- [ ] `LstmModel implements PriceModel`, running in Java via ONNX Runtime
+- [ ] Compare against the random-walk baseline
+
+### v1.4: Choose the price model
+
+- [ ] Choose the model (random walk or LSTM) when creating a profile
+- [ ] Saved with the profile (save format version 3)
+- [ ] Older profiles default to the random walk
+
+### v2.0: Live data and leaderboards
+
 - [ ] Live market data (Finnhub API)
-
-**Presentation**
-- [ ] Demo GIF and screenshots
-- [ ] 2-minute video walkthrough
+- [ ] Two market modes: **Simulated** (each profile's own market) and **Live** (real prices shared by all profiles)
+- [ ] **Random walk leaderboard:** ranks profiles that use the random walk model, by % return
+- [ ] **Live leaderboard:** ranks profiles trading on live data, by % return
+- [ ] Polish and harden v1.1–v1.4
+- [ ] Demo GIF, screenshots and 2-minute video
 
 ## Contributing
 
