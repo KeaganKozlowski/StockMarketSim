@@ -6,7 +6,7 @@ A desktop stock market trading simulator built with Java and JavaFX. Create a pr
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 
-> **Status: nearly v1.0.** The simulator is fully playable: trading, charts, portfolio tracking and saved profiles all work. See the [Roadmap](#roadmap) for the final release steps and what's planned next.
+> **v1.0 released.** Fully playable: trading, live charts, portfolio tracking and saved profiles, each with its own persistent market. See the [Roadmap](#roadmap) for what's planned for v2.0.
 
 ---
 
@@ -32,8 +32,8 @@ A desktop stock market trading simulator built with Java and JavaFX. Create a pr
     - [Planned: LSTM price model](#planned-lstm-price-model)
   - [Market data](#market-data)
   - [Roadmap](#roadmap)
-    - [v1.0: the core simulator](#v10-the-core-simulator)
-    - [Future](#future)
+    - [v1.0: the core simulator ✅](#v10-the-core-simulator-)
+    - [v2.0: planned](#v20-planned)
   - [Contributing](#contributing)
   - [License](#license)
   - [Author](#author)
@@ -46,7 +46,7 @@ StockMarketSim lets you practise trading without risking real money. Each profil
 
 Every profile has its **own market**. Prices carry on from where you left off each time you log in, independently of any other profile.
 
-Prices are driven by a pluggable **price model**. The current model is a volatility-scaled random walk, and an LSTM model is planned (see [Price model](#price-model)).
+Prices are driven by a pluggable **price model**. The current model is a volatility-scaled random walk, and an LSTM model is planned for v2.0 (see [Price model](#price-model)).
 
 ## Features
 
@@ -62,11 +62,13 @@ Prices are driven by a pluggable **price model**. The current model is a volatil
 | Profiles saved between sessions (JSON, autosave) | ✅ Done |
 | Each profile has its own persistent market | ✅ Done |
 | Dark theme (AtlantaFX) | ✅ Done |
-| LSTM price model | 📋 Planned |
-| Live market data | 📋 Planned |
-| Limit order book and matching engine | 📋 Planned |
+| Settings: window size, light/dark theme | 📋 Planned (v2.0) |
+| Choose the price model (random walk or LSTM) | 📋 Planned (v2.0) |
+| LSTM price model | 📋 Planned (v2.0) |
+| Limit order book and matching engine | 📋 Planned (v2.0) |
+| Live market data | 📋 Planned (v2.0) |
 
-✅ Done · 🚧 In progress · 📋 Planned
+✅ Done · 📋 Planned
 
 ## Getting started
 
@@ -265,9 +267,11 @@ It's the standard baseline model for stock prices:
 
 ### Planned: LSTM price model
 
-The next step is an `LstmModel` that implements the same `PriceModel` interface, trained on 5 years of historical price data.
+The next major step is an `LstmModel` that implements the same `PriceModel` interface, trained on 5 years of historical price data.
 
 Because of the interface, swapping it in is a one-line change in `MainApp`. The random walk stays as a baseline to compare the LSTM against.
+
+In v2.0 you'll be able to choose which model drives prices from the settings screen. Because both implement `PriceModel`, the rest of the app doesn't need to change.
 
 ## Market data
 
@@ -281,52 +285,33 @@ The market is loaded from a snapshot of 5,484 US-listed stocks taken on **28 May
 
 ## Roadmap
 
-### v1.0: the core simulator
+### v1.0: the core simulator ✅
 
-**Phase 0: Builds and runs**
-- [x] Fix compile errors
-- [x] Add the `PriceModel` interface and `RandomWalkModel`
-- [x] Size price moves by per-stock volatility
-- [x] Remove unused code
-- [x] Use JDK 21 everywhere (Gradle toolchain + CI)
+Released. Built in five phases:
 
-**Phase 1: Trading logic and tests**
-- [x] Fix buy/sell rules (prices as `double`, single affordability check, reject quantity ≤ 0)
-- [x] Track holdings by ticker symbol
-- [x] Portfolio value = cash + holdings at current prices
-- [x] `Transaction` record for trade history
-- [x] Unit tests: buying, selling, insufficient funds, portfolio value, random walk stays positive
+- **Phase 0: Builds and runs.** Fixed compile errors, added the `PriceModel` interface and volatility-scaled random walk, JDK 21 everywhere.
+- **Phase 1: Trading logic and tests.** Buy/sell rules, holdings by ticker, portfolio valuation, `Transaction` records, unit tests.
+- **Phase 2: GUI overhaul.** AtlantaFX dark theme, background loading, login screen, searchable stock table, live charts, buy/sell panel, portfolio view.
+- **Phase 3: Saving.** Crash-safe, versioned JSON saves, with each profile keeping its own persistent market.
+- **Phase 4: Release.** CI passing on every push, unused code removed, final bug sweep, v1.0 tagged.
 
-**Phase 2: GUI overhaul**
-- [x] AtlantaFX dark theme
-- [x] Market data loaded on a background thread
-- [x] Login screen with create-profile flow and name validation
-- [x] Live top bar: cash and portfolio value
-- [x] Searchable, sortable stock table
-- [x] Selected-stock panel: live price chart, buy/sell controls
-- [x] Portfolio view: value chart, holdings, transaction history
+### v2.0: planned
 
-**Phase 3: Saving**
-- [x] Save profiles as JSON outside the project folder
-- [x] Save after every trade, every 30 ticks, on log out and on quit
-- [x] Crash-safe saves (temp file, then atomic move)
-- [x] Each profile has its own market, with prices saved and restored
-- [x] Versioned save format; older saves still load
-- [x] Save/load round-trip tests
+**Settings**
+- [ ] Settings screen
+- [ ] Window size
+- [ ] Light/dark theme
+- [ ] Choose the price model: random walk or LSTM
+- [ ] Settings saved between sessions
 
-**Phase 4: Release**
-- [x] Turn CI back on and get it passing
-- [x] Remove leftover unused methods
-- [ ] Final bug sweep
-- [ ] Tag v1.0
+**Simulation**
+- [ ] LSTM price model behind the existing `PriceModel` interface, trained on 5 years of historical prices
+- [ ] Limit order book and matching engine, with simulated trading agents placing orders
+- [ ] Live market data (Finnhub API)
 
-### Future
-
-- **LSTM price model** behind the existing `PriceModel` interface
-- **Limit order book and matching engine**, with simulated trading agents placing orders
-- **Live market data** (Finnhub API)
-- **Demo GIF, screenshots and a 2-minute video walkthrough**
-- **Settings**: window size, light/dark mode
+**Presentation**
+- [ ] Demo GIF and screenshots
+- [ ] 2-minute video walkthrough
 
 ## Contributing
 
