@@ -30,6 +30,8 @@ public class TradingView extends BorderPane {
     private final StockTable stockTable;
     private final StockDetailPanel detailPanel;
     private final ProfileStore store;
+    private static final int AUTOSAVE_EVERY_TICKS = 30;
+    private int ticksSinceSave = 0;
 
     public TradingView(Market market, User user, ProfileStore store, Runnable onLogout) {
         this.market = market;
@@ -68,7 +70,7 @@ public class TradingView extends BorderPane {
         Button logout = new Button("Log out");
         logout.getStyleClass().add(Styles.FLAT);
         logout.setOnAction(e -> {
-            ticker.stop();   // otherwise the old screen keeps ticking in the background
+            close();  // otherwise the old screen keeps ticking in the background
             onLogout.run();
         });
 
@@ -94,15 +96,26 @@ public class TradingView extends BorderPane {
         setCenter(detailPanel);
     }
 
-    private void onTrade(){
+    private void onTrade() {
         refreshSummary();
-        try{
-            store.save(user);
-        } catch (IOException e){
+        save();
+    }
+
+    private void save() {
+        ticksSinceSave = 0;
+        try {
+            store.save(user, market.currentPrices());
+        } catch (IOException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR, e.getMessage());
             alert.setHeaderText("Couldn't save your profile");
             alert.show();
         }
+    }
+
+    /** Stop the simulation and save. Called on log out and when the app quits. */
+    public void close() {
+        ticker.stop();
+        save();
     }
 
     private void onTick() {
@@ -115,6 +128,9 @@ public class TradingView extends BorderPane {
             detailPanel.refresh();
         }
         refreshSummary();
+        if (++ticksSinceSave >= AUTOSAVE_EVERY_TICKS){
+            save();
+        }
     }
 
     private void refreshSummary() {

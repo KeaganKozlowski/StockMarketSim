@@ -1,8 +1,9 @@
 package com.example.ui;
 
 import atlantafx.base.theme.Styles;
+
+import com.example.Profile;
 import com.example.ProfileStore;
-import com.example.User;
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -10,14 +11,15 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.util.function.Consumer;
+import java.util.Map;
 
 public class LoginView extends VBox {
     private static final double WIDTH = 280;
     private final ProfileStore store;
-    private final Consumer<User> onLogin;
+    private final Consumer<Profile> onLogin;
     private final ComboBox<String> profiles = new ComboBox<>();
 
-    public LoginView(ProfileStore store, Consumer<User> onLogin) {
+    public LoginView(ProfileStore store, Consumer<Profile> onLogin) {
         super(14);
         this.store = store;
         this.onLogin = onLogin;
@@ -70,10 +72,10 @@ public class LoginView extends VBox {
             } else if (store.exists(name)) {
                 showError("Name taken", "A profile called \"" + name + "\" already exists.");
             } else {
-                User user = new User(name);
+                Profile profile = Profile.newProfile(name);
                 try {
-                    store.save(user);   // save straight away, so it appears in the list next launch
-                    onLogin.accept(user);
+                    store.save(profile.user(), Map.of());   // save straight away, so it appears in the list next launch
+                    onLogin.accept(profile);
                 } catch (IOException e) {
                     showError("Couldn't create profile", e.getMessage());
                 }

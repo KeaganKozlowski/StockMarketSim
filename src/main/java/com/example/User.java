@@ -22,10 +22,11 @@ public class User {
         this.cash = cash;
     }
 
-    User(String userName, double cash, Map<String, Integer> holdings, List<Transaction> transactions){
+    User(String userName, double cash, Map<String, Integer> holdings, List<Transaction> transactions, List<Double> valueHistory){
         this(userName, cash);
         this.holdings.putAll(holdings);
         this.transactions.addAll(transactions);
+        this.valueHistory.addAll(valueHistory);
     }
 
     public void buy(Stock stock, int quantity) {

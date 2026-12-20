@@ -1,6 +1,7 @@
 package com.example;
 
 import atlantafx.base.theme.PrimerDark;
+import com.example.pricemodel.RandomWalkModel;
 import com.example.ui.LoginView;
 import com.example.ui.TradingView;
 import javafx.application.Application;
@@ -12,10 +13,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import java.util.List;
 
 public class MainApp extends Application {
     private Stage stage;
-    private Market market;
+    private List<Stock> stockTemplate;   // parsed once, never ticked; each profile gets its own copy
+    private TradingView tradingView;     // the open trading screen, so it can be saved on quit
     private final ProfileStore store = new ProfileStore();
 
     @Override
@@ -25,7 +28,7 @@ public class MainApp extends Application {
         stage.setTitle("StockMarketSim");
         stage.setScene(new Scene(loadingScreen(), 1280, 800));
         stage.show();
-        loadMarketInBackground();
+        loadStocksInBackground();
     }
 
     private VBox loadingScreen() {
@@ -34,16 +37,16 @@ public class MainApp extends Application {
         return box;
     }
 
-    /** Load the CSV off the UI thread so the window never freezes. Loaded once, reused. */
-    private void loadMarketInBackground() {
-        Task<Market> task = new Task<>() {
+    /** Parse the CSV off the UI thread so the window never freezes. Done once per launch. */
+    private void loadStocksInBackground() {
+        Task<List<Stock>> task = new Task<>() {
             @Override
-            protected Market call() {
-                return new Market();
+            protected List<Stock> call() {
+                return Market.loadStocksFromCSV();
             }
         };
         task.setOnSucceeded(e -> {
-            market = task.getValue();
+            stockTemplate = task.getValue();
             showLogin();
         });
         task.setOnFailed(e -> {
@@ -57,11 +60,26 @@ public class MainApp extends Application {
     }
 
     private void showLogin() {
+        tradingView = null;
         stage.getScene().setRoot(new LoginView(store, this::showTrading));
     }
 
-    private void showTrading(User user) {
-        stage.getScene().setRoot(new TradingView(market, user, store, this::showLogin));
+    private void showTrading(Profile profile) {
+        // Each profile gets its own market: fresh copies of every stock, then its saved prices
+        List<Stock> copies = stockTemplate.stream().map(Stock::copy).toList();
+        Market market = new Market(copies, new RandomWalkModel());
+        market.restorePrices(profile.marketPrices());
+
+        tradingView = new TradingView(market, profile.user(), store, this::showLogin);
+        stage.getScene().setRoot(tradingView);
+    }
+
+    /** JavaFX calls this when the app quits, including Cmd+Q and closing the window. */
+    @Override
+    public void stop() {
+        if (tradingView != null) {
+            tradingView.close();
+        }
     }
 
     public static void main(String[] args) {

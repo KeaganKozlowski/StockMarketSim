@@ -38,6 +38,21 @@ public class Stock {
         }
     }
 
+    /**
+     * 
+     * Fresh independent copy, calls on the template csv so each profile starts clean.
+     * 
+     */
+    public Stock copy(){
+        return new Stock(symbol, name, marketCap, price, dailyChange, industry, volume, history);
+    }
+
+    void restorePrice(double savedPrice){
+        this.price = savedPrice;
+        priceHistory.clear();
+        priceHistory.add(savedPrice);
+    }
+
     public double getPrice(){
         return price; 
     }

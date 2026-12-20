@@ -30,7 +30,7 @@ public class Market {
     }
 
     public Market(PriceModel priceModel){
-        this(createStocks(), priceModel);
+        this(loadStocksFromCSV(), priceModel);
     }
 
     // Will be used by tests
@@ -47,7 +47,7 @@ public class Market {
     }
 
     // Reading stocks from list and creating stocks to be added to list
-    public static ArrayList<Stock> createStocks(){
+    public static ArrayList<Stock> loadStocksFromCSV(){
         ArrayList<Stock> stocks = new ArrayList<>();
         String path = "src/main/resources/history/AllStocksHistory.csv";
         try (Reader in = new FileReader(path)){
@@ -246,6 +246,18 @@ public class Market {
         for (Stock stock: stocks){
             stock.updatePrice(priceModel.nextPrice(stock));
         }
+    }
+
+    public Map<String, Double> currentPrices(){
+        Map<String, Double> prices = new HashMap<>();
+        for (Stock stock: stocks){
+            prices.put(stock.getSymbol(), stock.getPrice());
+        }
+        return prices;
+    }
+
+    public void restorePrices(Map<String, Double> prices){
+        prices.forEach((symbol, price) -> findStock(symbol).ifPresent(stock -> stock.restorePrice(price)));
     }
 
     public List<Stock> getStocks(){
