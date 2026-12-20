@@ -76,28 +76,8 @@ public class Stock {
     public String getIndustry(){
         return industry;
     }
-
-    public StockChange getHistory(){
-        return history;
-    }
-
+    
     public List<Double> getPriceHistory(){
         return Collections.unmodifiableList(priceHistory); 
-    }
-
-    public void sellStock(int quantity){
-        this.volume -= quantity;
-    }
-
-    public void buyBackStock(int quantity){
-        this.volume += quantity;
-    }
-
-    public void showVolume(){
-        System.out.println("This is the current volume of the " + this.name + " stock = " + this.volume);
-    }
-
-    public void displayInformation(){
-        System.out.println(this.symbol + this.name + this.marketCap + this.price + this.dailyChange + this.industry + this.volume);
     }
 }

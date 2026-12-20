@@ -229,14 +229,6 @@ public class Market {
         return (long) doubleValue;
     }
 
-    public void showStocks(){
-        for (Stock stock : stocks){
-            stock.displayInformation();
-        }
-        System.out.println(stocks);
-        System.out.println(stocks.size());
-    }
-
     /**
      * 
      * Advance every stock by one simulated day.

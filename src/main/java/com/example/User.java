@@ -116,8 +116,4 @@ public class User {
     public List<Transaction> getTransactions(){ 
         return Collections.unmodifiableList(transactions); 
     }
-
-    public void showUserInformation() {
-        System.out.printf("Name: %s | Cash: $%.2f | Holdings: %s%n", userName, cash, holdings);
-    }
 }
