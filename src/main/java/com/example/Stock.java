@@ -15,6 +15,7 @@ public class Stock {
     private static final int MAX_HISTORY = 500;
     private final List<Double> priceHistory = new ArrayList<>();
     private final StockChange history;
+    private final double openPrice;
 
     public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume, StockChange history) {
         this.symbol = symbol;
@@ -22,6 +23,7 @@ public class Stock {
         this.marketCap = marketCap;
         this.price = price;
         this.dailyChange = dailyChange;
+        this.openPrice = price / (1 + dailyChange / 100);
         this.industry = industry;
         this.volume = volume;
         this.history = history;
@@ -42,6 +44,14 @@ public class Stock {
 
     public String getSymbol(){
         return symbol;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public double getChangePercent(){
+        return (price / openPrice - 1) * 100;
     }
 
     public double getVolatility(){

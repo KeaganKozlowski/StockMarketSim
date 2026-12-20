@@ -2,6 +2,7 @@ package com.example.ui;
 
 import atlantafx.base.theme.Styles;
 import com.example.Market;
+import com.example.Stock;
 import com.example.User;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
@@ -19,6 +20,7 @@ public class TradingView extends BorderPane {
     private final Timeline ticker;
     private final Label cashLabel = new Label();
     private final Label valueLabel = new Label();
+    private final StockTable stockTable;
 
     public TradingView(Market market, User user, Runnable onLogout) {
         this.market = market;
@@ -29,7 +31,15 @@ public class TradingView extends BorderPane {
         ticker.setCycleCount(Animation.INDEFINITE);
 
         setTop(buildTopBar(onLogout));
-        setCenter(new Label("Trading screen coming in B2–B4"));
+        stockTable = new StockTable(market.getStocks());
+        setLeft(stockTable);
+
+        // This is a temporary panel until we the next GUI overhaul 3/4
+        Label placeholder = new Label("Select a stock");
+        placeholder.getStyleClass().add(Styles.TITLE_3);
+        stockTable.selectedStockProperty().addListener((obs, oldStock, stock) ->
+        placeholder.setText(stock == null ? "Select a stock" : stock.getSymbol() + " · " + stock.getName()));
+        setCenter(placeholder);
 
         refreshSummary();
         ticker.play();
@@ -62,6 +72,7 @@ public class TradingView extends BorderPane {
 
     private void onTick() {
         market.tick();
+        stockTable.refresh();
         refreshSummary();
     }
 
