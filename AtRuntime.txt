@@ -1,8 +1,0 @@
-When running the file need to first run this line in the command line, although this is only for really the first run of the project.
-For the final build I will try and fix this
-
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
-./gradlew run
-
-When adding new dependencies:
-Make sure do to a clean build run and then if that doesn't work invalidate cache and indexes.

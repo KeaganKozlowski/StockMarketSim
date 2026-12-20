@@ -1,8 +1,8 @@
 package com.example;
 
-import com.stockpredictor.prediction.PredictionEngine;
-import com.greedy_algo.main.Greedy;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Stock {
     private String symbol;
@@ -12,11 +12,11 @@ public class Stock {
     private double dailyChange;
     private String industry;
     private int volume;
-    private PredictionEngine predictionEngine;
-    private Greedy greedyPrediction;
-    private ArrayList<Double> allPrices;
+    private static final int MAX_HISTORY = 500;
+    private final List<Double> priceHistory = new ArrayList<>();
+    private final StockChange history;
 
-    public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume) {
+    public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume, StockChange history) {
         this.symbol = symbol;
         this.name = company;
         this.marketCap = marketCap;
@@ -24,18 +24,36 @@ public class Stock {
         this.dailyChange = dailyChange;
         this.industry = industry;
         this.volume = volume;
-        this.allprices = new ArrayList()<Double>;
-        //this.predictionEngine = new PredictionEngine(this.symbol, this.name, this.price, this.dailyChange, this.volume);
-        this.greedyPrediction = new Greedy(this.allprices);
+        this.history = history;
+        this.priceHistory.add(price);
     }
 
     public void updatePrice(double newPrice){
-        price += newPrice;
-        allPrices.add(newPrice); // Allows me to keep track of all prices so that it is easier to plot
+        this.price = newPrice;
+        priceHistory.add(newPrice);
+        if (priceHistory.size() > MAX_HISTORY){
+            priceHistory.remove(0); // 5484 stocks x unlimited ticks will eat memory
+        }
     }
 
-    public void updateDailyChange(){
-        updatePrice(this.greedyPrediction.getNewStockPrice());
+    public double getPrice(){
+        return price; 
+    }
+
+    public String getSymbol(){
+        return symbol;
+    }
+
+    public double getVolatility(){
+        return history.dailyVolatility();
+    }
+
+    public StockChange getHistory(){
+        return history;
+    }
+
+    public List<Double> getPriceHistory(){
+        return Collections.unmodifiableList(priceHistory); 
     }
 
     public void sellStock(int quantity){

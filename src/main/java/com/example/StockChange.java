@@ -60,6 +60,20 @@ public class StockChange {
         System.out.println(initalDataPointsList());
     }
 
+    /**
+     * Rough daily volatility from the period returns in the CSV.
+     * In a random walk, a move over h days grows with sqrt(h),
+     * so abs(return over h days) / sqrt(h) approximates a one-day move.
+     */
+
+    public double dailyVolatility(){
+        double week = Math.abs(changeWeek) / Math.sqrt(5);
+        double month = Math.abs(changeMonth) / Math.sqrt(21);
+        double quarter = Math.abs(changeThreeMonths) / Math.sqrt(63);
+        double estimate = (week + month + quarter) / 3 / 100; // percent to fraction
+        return Math.max(0.005, Math.min(estimate, 0.05)); // Set limit of 0.5-5% per day
+    }
+
     // Testing that graph works
     /*
     public static void main(String[] args) {

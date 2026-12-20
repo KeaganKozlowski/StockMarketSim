@@ -8,23 +8,31 @@ import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 ///Internal
 import java.util.ArrayList;
+import java.util.List;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Collections;
 
+import com.example.pricemodel.*;
+
 //Main Body
 public class Market {
-    private ArrayList<Stock> stocks;
-    private ArrayList<StockChange> stockChanges;
+    private final ArrayList<Stock> stocks;
+    private final PriceModel priceModel;
+
     public Market(){
+        this(new RandomWalkModel());
+    }
+
+    public Market(PriceModel priceModel){
+        this.priceModel = priceModel;
         this.stocks = createStocks();
     }
 
     // Reading stocks from list and creating stocks to be added to list
     public ArrayList<Stock> createStocks(){
         ArrayList<Stock> stocks = new ArrayList<>();
-        ArrayList<StockChange> stockChanges = new ArrayList<>();
         String path = "src/main/resources/history/AllStocksHistory.csv";
         try (Reader in = new FileReader(path)){
             CSVParser csvParser = new CSVParser(in, CSVFormat.DEFAULT);
@@ -36,7 +44,7 @@ public class Market {
                     String company = record.get(1); // Cant be null - done need to check
                     long marketCap = convertNonNumeric(checkNullLong(record.get(2))); // Using checkNullLong function
                     double price = checkNullDouble(record.get(3)); // Using checkNullDouble function
-                    double change = checkNullDouble(record.get(4)); // Using checkNullDouble function
+                    double dailyChange = checkNullDouble(record.get(4)); // Using checkNullDouble function
                     String industry = record.get(5); // If a string is empty I am going to replace with null, so not to mess up later sections of my code
                     int volume = checkNullInteger(record.get(6)); // Using checkNullInteger function
                     double priceEarnings = checkNullDouble(record.get(7)); // Using checkNullDouble function
@@ -145,10 +153,8 @@ public class Market {
                         changeWeek = Double.parseDouble(record.get(8).replace("%",""));
                     }
 
-                    // Creating the stock for the company
-                    stocks.add(new Stock(symbol, company, marketCap, price, change, industry, volume));
-                    // Creating stock data so that it can be used to generate graphs
-                    stockChanges.add(new StockChange(price ,changeWeek, changeMonth, changeThreeMonths, changeSixMonths, changeInterim, changeYear, changeThreeYears, changeFiveYears));
+                    StockChange history = new StockChange(price, changeWeek, changeMonth, changeThreeMonths, changeSixMonths, changeInterim, changeYear, changeThreeYears, changeFiveYears);
+                    stocks.add(new Stock(symbol, company, marketCap, price, dailyChange, industry, volume, history));
                 } else {
                     count++;
                 }
@@ -215,8 +221,19 @@ public class Market {
         System.out.println(stocks.size());
     }
 
-    public void generateStockGraphFromData(StockChange stockChange){
-        ;
+    /**
+     * 
+     * Advance every stock by one simulated day.
+     * 
+     */
+    public void tick(){
+        for (Stock stock: stocks){
+            stock.updatePrice(priceModel.nextPrice(stock));
+        }
     }
 
+    public List<Stock> getStocks(){
+        return Collections.unmodifiableList(stocks);
+    }
 }
+
