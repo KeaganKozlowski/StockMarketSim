@@ -105,4 +105,9 @@ public class StockTable extends VBox {
         });
         return column;
     }
+
+    public void select(Stock stock){
+        table.getSelectionModel().select(stock);
+        table.scrollTo(stock);
+    }
 }

@@ -10,6 +10,8 @@ public class User {
     private double cash;
     private final Map<String, Integer> holdings = new HashMap<>();   // ticker -> shares
     private final List<Transaction> transactions = new ArrayList<>();
+    private static final int MAX_VALUE_HISTORY = 500;
+    private final List<Double> valueHistory = new ArrayList<>();
 
     public User(String userName) {
         this(userName, STARTING_CASH);
@@ -69,6 +71,23 @@ public class User {
     private void record(Stock stock, Transaction.Side side, int quantity) {
         transactions.add(new Transaction(
                 stock.getSymbol(), side, quantity, stock.getPrice(), Instant.now()));
+    }
+
+    /**
+     * 
+     * Called every tick, so the portfolio graph has a point per simulated day.
+     * Removing history so we don't consume too much memory.
+     * 
+     */
+    public void recordPortfolioValue(Market market){
+        valueHistory.add(portfolioValue(market));
+        if (valueHistory.size() > MAX_VALUE_HISTORY){
+            valueHistory.remove(0);
+        }
+    }
+
+    public List<Double> getValueHistory(){
+        return Collections.unmodifiableList(valueHistory);
     }
 
     public String getUserName(){

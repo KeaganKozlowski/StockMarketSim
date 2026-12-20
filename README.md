@@ -184,19 +184,22 @@ The market is loaded from a snapshot of 5,484 US-listed stocks taken on **28 May
 ### v1.0: the core simulator
 
 **Phase 0: Builds and runs**
-- [ ] Fix compile errors
-- [ ] Add the `PriceModel` interface and `RandomWalkModel`
-- [ ] Size price moves by per-stock volatility
-- [ ] Remove unused code
-- [ ] Use JDK 21 everywhere (Gradle toolchain + CI)
-- [ ] CI passing
+- [x] Fix compile errors
+- [x] Add the `PriceModel` interface and `RandomWalkModel`
+- [x] Size price moves by per-stock volatility
+- [x] Remove unused code
+- [x] Use JDK 21 everywhere (Gradle toolchain + CI)
+- [ ] CI passing --> Do later
 
 **Phase 1: Trading logic and tests**
-- [ ] Fix buy/sell rules (prices as `double`, single affordability check, reject quantity ≤ 0)
-- [ ] Track holdings by ticker symbol
-- [ ] Portfolio value = cash + holdings at current prices
-- [ ] `Transaction` record for trade history
-- [ ] Unit tests: buying, selling, insufficient funds, portfolio value, random walk stays positive
+- [x] Fix buy/sell rules (prices as `double`, single affordability check, reject quantity ≤ 0)
+- [x] Track holdings by ticker symbol
+- [x] Portfolio value = cash + holdings at current prices
+- [x] `Transaction` record for trade history
+- [x] Unit tests: buying, selling, insufficient funds, portfolio value, random walk stays positive
+
+**Phase 1.5: Portfolio view**
+- [x] Dark theme, a new app structure, background loading, a proper login screen, and a top bar that updates live
 
 **Phase 2: Saving profiles**
 - [ ] Save profiles as JSON outside the project folder
@@ -205,11 +208,11 @@ The market is loaded from a snapshot of 5,484 US-listed stocks taken on **28 May
 - [ ] Save/load round-trip test
 
 **Phase 3: Trading UI**
-- [ ] Searchable stock table
-- [ ] Portfolio panel (cash, holdings, total value)
-- [ ] Buy/sell controls
-- [ ] Transaction history
-- [ ] Live price chart for the selected stock
+- [x] Searchable stock table
+- [x] Portfolio panel (cash, holdings, total value)
+- [x] Buy/sell controls
+- [x] Transaction history
+- [x] Live price chart for the selected stock
 
 **Phase 4: Release**
 - [ ] Demo GIF and 2-minute video

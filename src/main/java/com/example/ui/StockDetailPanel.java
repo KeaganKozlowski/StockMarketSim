@@ -5,13 +5,8 @@ import com.example.Stock;
 import com.example.User;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.chart.LineChart;
-import javafx.scene.chart.NumberAxis;
-import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class StockDetailPanel extends VBox {
     private final User user;
@@ -22,7 +17,7 @@ public class StockDetailPanel extends VBox {
     private final Label nameLabel = new Label();
     private final Label priceLabel = new Label();
     private final Label changeLabel = new Label();
-    private final XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    private final PriceChart chart = new PriceChart("Simulated days");
     private final TextField quantityField = new TextField("1");
     private final Label costLabel = new Label();
     private final Label ownedLabel = new Label();
@@ -46,7 +41,6 @@ public class StockDetailPanel extends VBox {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox header = new HBox(titleBox, spacer, priceBox);
 
-        LineChart<Number, Number> chart = buildChart();
         VBox.setVgrow(chart, Priority.ALWAYS);   // chart takes all spare height
 
         tradeBar = buildTradeBar();
@@ -54,20 +48,6 @@ public class StockDetailPanel extends VBox {
 
         getChildren().addAll(header, chart, tradeBar, statusLabel);
         show(null);
-    }
-
-    private LineChart<Number, Number> buildChart() {
-        NumberAxis days = new NumberAxis();
-        days.setLabel("Simulated days");
-        NumberAxis price = new NumberAxis();
-        price.setForceZeroInRange(false);   // zoom to the price range instead of starting at $0
-
-        LineChart<Number, Number> chart = new LineChart<>(days, price);
-        chart.setAnimated(false);           // animating every second looks jittery and costs CPU
-        chart.setCreateSymbols(false);      // a dot on each of 500 points is just clutter
-        chart.setLegendVisible(false);
-        chart.getData().add(series);
-        return chart;
     }
 
     private HBox buildTradeBar() {
@@ -111,7 +91,7 @@ public class StockDetailPanel extends VBox {
             changeLabel.setText("");
             costLabel.setText("");
             ownedLabel.setText("");
-            series.getData().clear();
+            chart.clear();
             return;
         }
 
@@ -131,12 +111,7 @@ public class StockDetailPanel extends VBox {
                 ? "You don't own any"
                 : String.format("You own %d (%s)", owned, Format.money(owned * stock.getPrice())));
 
-        List<Double> history = stock.getPriceHistory();
-        List<XYChart.Data<Number, Number>> points = new ArrayList<>(history.size());
-        for (int i = 0; i < history.size(); i++) {
-            points.add(new XYChart.Data<>(i, history.get(i)));
-        }
-        series.getData().setAll(points);   // one update instead of 500 separate adds
+        chart.setValues(stock.getPriceHistory());
     }
 
     private void trade(boolean buying) {

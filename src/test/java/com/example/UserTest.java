@@ -74,4 +74,14 @@ class UserTest {
         assertEquals(Transaction.Side.BUY, history.get(0).side());
         assertEquals(Transaction.Side.SELL, history.get(1).side());
     }
+
+    @Test
+    void recordingPortfolioValueBuildsHistory() {
+    Market market = new Market(List.of(apple), s -> s.getPrice());
+    user.buy(apple, 5);
+    user.recordPortfolioValue(market);   // 500 cash + 5 × 100
+    apple.updatePrice(150);
+    user.recordPortfolioValue(market);   // 500 cash + 5 × 150
+    assertEquals(List.of(1_000.0, 1_250.0), user.getValueHistory());
+}
 }
