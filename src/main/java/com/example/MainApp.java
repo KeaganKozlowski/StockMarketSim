@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
     private Stage stage;
     private Market market;
+    private final ProfileStore store = new ProfileStore();
 
     @Override
     public void start(Stage stage) {
@@ -56,11 +57,11 @@ public class MainApp extends Application {
     }
 
     private void showLogin() {
-        stage.getScene().setRoot(new LoginView(this::showTrading));
+        stage.getScene().setRoot(new LoginView(store, this::showTrading));
     }
 
     private void showTrading(User user) {
-        stage.getScene().setRoot(new TradingView(market, user, this::showLogin));
+        stage.getScene().setRoot(new TradingView(market, user, store, this::showLogin));
     }
 
     public static void main(String[] args) {

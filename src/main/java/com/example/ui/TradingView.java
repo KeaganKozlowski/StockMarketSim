@@ -1,7 +1,11 @@
 package com.example.ui;
 
 import atlantafx.base.theme.Styles;
+
+import java.io.IOException;
+
 import com.example.Market;
+import com.example.ProfileStore;
 import com.example.Stock;
 import com.example.User;
 import javafx.animation.Animation;
@@ -9,6 +13,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
@@ -24,10 +29,12 @@ public class TradingView extends BorderPane {
     private final Button portfolioButton = new Button();
     private final StockTable stockTable;
     private final StockDetailPanel detailPanel;
+    private final ProfileStore store;
 
-    public TradingView(Market market, User user, Runnable onLogout) {
+    public TradingView(Market market, User user, ProfileStore store, Runnable onLogout) {
         this.market = market;
         this.user = user;
+        this.store = store;
 
         // One tick per second = one simulated trading day
         ticker = new Timeline(new KeyFrame(Duration.seconds(1), e -> onTick()));
@@ -37,7 +44,7 @@ public class TradingView extends BorderPane {
         stockTable = new StockTable(market.getStocks());
         setLeft(stockTable);
 
-        detailPanel = new StockDetailPanel(user, this::refreshSummary);
+        detailPanel = new StockDetailPanel(user, this::onTrade);
         detailPanel.show(stockTable.selectedStockProperty().get());   // first row is already selected by default
         portfolioPanel = new PortfolioPanel(user, market, this::openStock);
         stockTable.setOnMouseClicked(e -> setCenter(detailPanel));   // clicking the stock list returns to trading
@@ -85,6 +92,17 @@ public class TradingView extends BorderPane {
         stockTable.select(stock);
         detailPanel.show(stock);
         setCenter(detailPanel);
+    }
+
+    private void onTrade(){
+        refreshSummary();
+        try{
+            store.save(user);
+        } catch (IOException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR, e.getMessage());
+            alert.setHeaderText("Couldn't save your profile");
+            alert.show();
+        }
     }
 
     private void onTick() {

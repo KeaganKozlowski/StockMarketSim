@@ -22,6 +22,12 @@ public class User {
         this.cash = cash;
     }
 
+    User(String userName, double cash, Map<String, Integer> holdings, List<Transaction> transactions){
+        this(userName, cash);
+        this.holdings.putAll(holdings);
+        this.transactions.addAll(transactions);
+    }
+
     public void buy(Stock stock, int quantity) {
         requirePositive(quantity);
         double cost = stock.getPrice() * quantity;

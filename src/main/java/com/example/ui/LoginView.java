@@ -7,16 +7,19 @@ import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
+
+import java.io.IOException;
 import java.util.function.Consumer;
 
 public class LoginView extends VBox {
     private static final double WIDTH = 280;
-    private final ProfileStore store = new ProfileStore();
+    private final ProfileStore store;
     private final Consumer<User> onLogin;
     private final ComboBox<String> profiles = new ComboBox<>();
 
-    public LoginView(Consumer<User> onLogin) {
+    public LoginView(ProfileStore store, Consumer<User> onLogin) {
         super(14);
+        this.store = store;
         this.onLogin = onLogin;
         setAlignment(Pos.CENTER);
         setFillWidth(false);   // keep the column narrow instead of stretching edge to edge
@@ -67,7 +70,13 @@ public class LoginView extends VBox {
             } else if (store.exists(name)) {
                 showError("Name taken", "A profile called \"" + name + "\" already exists.");
             } else {
-                onLogin.accept(new User(name));   // saved to disk in Phase 2
+                User user = new User(name);
+                try {
+                    store.save(user);   // save straight away, so it appears in the list next launch
+                    onLogin.accept(user);
+                } catch (IOException e) {
+                    showError("Couldn't create profile", e.getMessage());
+                }
             }
         });
     }

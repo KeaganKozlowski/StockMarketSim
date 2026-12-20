@@ -1,4 +1,0 @@
-kevin
-15987
-Honda - 73, Unilever - 12, Spotify - 98,  Wells Fargo - 45, Cisco - 61
-Honda = -15, Unilever = +1
