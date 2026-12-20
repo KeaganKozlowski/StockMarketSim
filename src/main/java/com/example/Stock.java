@@ -58,6 +58,10 @@ public class Stock {
         return history.dailyVolatility();
     }
 
+    public String getIndustry(){
+        return industry;
+    }
+
     public StockChange getHistory(){
         return history;
     }

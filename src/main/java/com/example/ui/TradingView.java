@@ -21,6 +21,7 @@ public class TradingView extends BorderPane {
     private final Label cashLabel = new Label();
     private final Label valueLabel = new Label();
     private final StockTable stockTable;
+    private final StockDetailPanel detailPanel;
 
     public TradingView(Market market, User user, Runnable onLogout) {
         this.market = market;
@@ -34,12 +35,10 @@ public class TradingView extends BorderPane {
         stockTable = new StockTable(market.getStocks());
         setLeft(stockTable);
 
-        // This is a temporary panel until we the next GUI overhaul 3/4
-        Label placeholder = new Label("Select a stock");
-        placeholder.getStyleClass().add(Styles.TITLE_3);
-        stockTable.selectedStockProperty().addListener((obs, oldStock, stock) ->
-        placeholder.setText(stock == null ? "Select a stock" : stock.getSymbol() + " · " + stock.getName()));
-        setCenter(placeholder);
+        detailPanel = new StockDetailPanel(user, this::refreshSummary);
+        detailPanel.show(stockTable.selectedStockProperty().get());   // first row is already selected by default
+        stockTable.selectedStockProperty().addListener((obs, oldStock, stock) -> detailPanel.show(stock));
+        setCenter(detailPanel);
 
         refreshSummary();
         ticker.play();
@@ -73,6 +72,7 @@ public class TradingView extends BorderPane {
     private void onTick() {
         market.tick();
         stockTable.refresh();
+        detailPanel.refresh();
         refreshSummary();
     }
 
