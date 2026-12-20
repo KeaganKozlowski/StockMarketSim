@@ -202,10 +202,10 @@ The market is loaded from a snapshot of 5,484 US-listed stocks taken on **28 May
 - [x] Dark theme, a new app structure, background loading, a proper login screen, and a top bar that updates live
 
 **Phase 2: Saving profiles**
-- [ ] Save profiles as JSON outside the project folder
-- [ ] Save after every trade and on close
-- [ ] Create-profile flow with name validation
-- [ ] Save/load round-trip test
+- [x] Save profiles as JSON outside the project folder
+- [x] Save after every trade and on close
+- [x] Create-profile flow with name validation
+- [x] Save/load round-trip test
 
 **Phase 3: Trading UI**
 - [x] Searchable stock table
