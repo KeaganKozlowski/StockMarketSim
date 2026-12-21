@@ -1,6 +1,5 @@
 package com.example;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -13,17 +12,19 @@ public class Stock {
     private String industry;
     private int volume;
     private static final int MAX_HISTORY = 500;
-    private final List<Double> priceHistory = new ArrayList<>();
+    private final RollingHistory priceHistory = new RollingHistory(MAX_HISTORY);
     private final StockChange history;
     private final double openPrice;
+    private final double basePrice;   // the CSV snapshot price: the "fair value" prices drift around
 
-    public Stock(String symbol, String company, long marketCap,  double price, double dailyChange, String industry, int volume, StockChange history) {
+    public Stock(String symbol, String company, long marketCap, double price, double dailyChange, String industry, int volume, StockChange history) {
         this.symbol = symbol;
         this.name = company;
         this.marketCap = marketCap;
         this.price = price;
         this.dailyChange = dailyChange;
         this.openPrice = price / (1 + dailyChange / 100);
+        this.basePrice = price;
         this.industry = industry;
         this.volume = volume;
         this.history = history;
@@ -32,21 +33,18 @@ public class Stock {
 
     public void updatePrice(double newPrice){
         this.price = newPrice;
-        priceHistory.add(newPrice);
-        if (priceHistory.size() > MAX_HISTORY){
-            priceHistory.remove(0); // 5484 stocks x unlimited ticks will eat memory
-        }
+        priceHistory.add(newPrice);   // once full, the oldest value drops off automatically
     }
 
     /**
-     * 
-     * Fresh independent copy, calls on the template csv so each profile starts clean.
-     * 
+     * Fresh independent copy at the snapshot price, so each profile starts clean
+     * even if this stock has already moved.
      */
     public Stock copy(){
-        return new Stock(symbol, name, marketCap, price, dailyChange, industry, volume, history);
+        return new Stock(symbol, name, marketCap, basePrice, dailyChange, industry, volume, history);
     }
 
+    /** Set a saved price without drawing a jump on the chart. */
     void restorePrice(double savedPrice){
         this.price = savedPrice;
         priceHistory.clear();
@@ -54,7 +52,7 @@ public class Stock {
     }
 
     public double getPrice(){
-        return price; 
+        return price;
     }
 
     public String getSymbol(){
@@ -73,11 +71,15 @@ public class Stock {
         return history.dailyVolatility();
     }
 
+    public double getFairValue(){
+        return basePrice;
+    }
+
     public String getIndustry(){
         return industry;
     }
-    
+
     public List<Double> getPriceHistory(){
-        return Collections.unmodifiableList(priceHistory); 
+        return Collections.unmodifiableList(priceHistory.toList());
     }
 }

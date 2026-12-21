@@ -37,4 +37,15 @@ class StockTest {
         assertEquals(180, stock.getPrice(), DELTA);
         assertEquals(List.of(180.0), stock.getPriceHistory());
     }
+
+    @Test
+    void copyStartsAtFairValueEvenIfOriginalHasMoved() {
+        Stock original = UserTest.stock("AAPL", 100);
+        original.updatePrice(150);
+
+        Stock copy = original.copy();
+
+        assertEquals(100, copy.getPrice(), DELTA);
+        assertEquals(100, copy.getFairValue(), DELTA);
+    }
 }

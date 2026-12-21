@@ -94,6 +94,16 @@ public class PortfolioPanel extends VBox {
         historyTable.setPlaceholder(new Label("No trades yet"));
     }
 
+    public void show(){
+        chart.setValues(user.getValueHistory());
+        refresh();
+    }
+
+    public void onTick(){
+        chart.addValue(user.portfolioValue(market));
+        refresh();
+    }
+
     public void refresh() {
         double value = user.portfolioValue(market);
         valueLabel.setText(Format.money(value));
@@ -104,7 +114,6 @@ public class PortfolioPanel extends VBox {
         double change = start > 0 ? (value / start - 1) * 100 : 0;
         changeLabel.setText(Format.percent(change) + " over this chart");
         changeLabel.setStyle("-fx-text-fill: " + (change >= 0 ? "-color-success-fg" : "-color-danger-fg") + ";");
-        chart.setValues(history);
 
         // Only replace rows when the set of holdings changes; otherwise just redraw the numbers
         List<String> symbols = user.getHoldings().keySet().stream().sorted().toList();

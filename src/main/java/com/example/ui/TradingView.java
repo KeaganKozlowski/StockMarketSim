@@ -6,6 +6,7 @@ import java.io.IOException;
 
 import com.example.Market;
 import com.example.ProfileStore;
+import com.example.Settings;
 import com.example.Stock;
 import com.example.User;
 import javafx.animation.Animation;
@@ -33,7 +34,7 @@ public class TradingView extends BorderPane {
     private static final int AUTOSAVE_EVERY_TICKS = 30;
     private int ticksSinceSave = 0;
 
-    public TradingView(Market market, User user, ProfileStore store, Runnable onLogout) {
+    public TradingView(Market market, User user, ProfileStore store, Runnable onLogout, Runnable onOpenSettings) {
         this.market = market;
         this.user = user;
         this.store = store;
@@ -42,7 +43,7 @@ public class TradingView extends BorderPane {
         ticker = new Timeline(new KeyFrame(Duration.seconds(1), e -> onTick()));
         ticker.setCycleCount(Animation.INDEFINITE);
 
-        setTop(buildTopBar(onLogout));
+        setTop(buildTopBar(onLogout, onOpenSettings));
         stockTable = new StockTable(market.getStocks());
         setLeft(stockTable);
 
@@ -58,7 +59,7 @@ public class TradingView extends BorderPane {
         ticker.play();
     }
 
-    private HBox buildTopBar(Runnable onLogout) {
+    private HBox buildTopBar(Runnable onLogout, Runnable onOpenSettings) {
         Label appName = new Label("StockMarketSim");
         appName.getStyleClass().add(Styles.TITLE_4);
         Label userLabel = new Label(user.getUserName());
@@ -74,19 +75,27 @@ public class TradingView extends BorderPane {
             onLogout.run();
         });
 
+        Button settingsButton = new Button("Settings");
+        settingsButton.getStyleClass().add(Styles.FLAT);
+        settingsButton.setOnAction(e -> onOpenSettings.run());
+
         portfolioButton.getStyleClass().addAll(Styles.FLAT, Styles.TEXT_BOLD);
         portfolioButton.setTooltip(new Tooltip("View your portfolio"));
         portfolioButton.setOnAction(e -> showPortfolio());
 
-        HBox bar = new HBox(24, appName, userLabel, spacer, cashLabel, portfolioButton, logout);
+        HBox bar = new HBox(24, appName, userLabel, spacer, cashLabel, portfolioButton, settingsButton, logout);
         bar.setAlignment(Pos.CENTER_LEFT);
         bar.setPadding(new Insets(12, 20, 12, 20));
         bar.setStyle("-fx-border-color: -color-border-default; -fx-border-width: 0 0 1 0;");
         return bar;
     }
 
+    public void setSpeed(Settings.Speed speed){
+        ticker.setRate(speed.daysPerSecond());
+    }
+
     private void showPortfolio() {
-        portfolioPanel.refresh();
+        portfolioPanel.show();
         setCenter(portfolioPanel);
     }
 
@@ -122,10 +131,9 @@ public class TradingView extends BorderPane {
         market.tick();
         user.recordPortfolioValue(market);
         stockTable.refresh();
-        if (getCenter() == portfolioPanel) {   // only redraw the panel you can see
-            portfolioPanel.refresh();
-        } else {
-            detailPanel.refresh();
+        detailPanel.onTick();
+        if (getCenter() == portfolioPanel){
+            portfolioPanel.onTick();
         }
         refreshSummary();
         if (++ticksSinceSave >= AUTOSAVE_EVERY_TICKS){
