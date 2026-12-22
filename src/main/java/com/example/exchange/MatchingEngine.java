@@ -28,6 +28,10 @@ public final class MatchingEngine {
 
             ArrayDeque<Order> queue = bestLevel.getValue();
             Order resting = queue.peekFirst();   // time priority: first in, first filled
+            if (resting.owner().equals(incoming.owner())){
+                incoming.preventSelfTrade();
+                break;
+            }
             int quantity = Math.min(incoming.remaining(), resting.remaining());
 
             incoming.fill(quantity);
@@ -43,9 +47,10 @@ public final class MatchingEngine {
             }
         }
 
-        if (incoming.remaining() > 0 && incoming.type() == OrderType.LIMIT) {
+        if (incoming.remaining() > 0 && incoming.type() == OrderType.LIMIT && !incoming.wasSelfTradePrevented()) {
             book.rest(incoming);
         }
+        // Market order leftovers, and anything stopped by self-trade prevention, are never rested: that's the cancellation.
         // A market order's leftovers are simply never rested: that's the cancellation.
         return trades;
     }

@@ -9,6 +9,8 @@ import com.example.ProfileStore;
 import com.example.Settings;
 import com.example.Stock;
 import com.example.User;
+import com.example.Broker;
+import com.example.Profile;
 import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -26,6 +28,7 @@ import java.util.Set;
 public class TradingView extends BorderPane {
     private final Market market;
     private final User user;
+    private final Broker broker;
     private final Timeline ticker;
     private final Label cashLabel = new Label();
     private final PortfolioPanel portfolioPanel;
@@ -36,9 +39,10 @@ public class TradingView extends BorderPane {
     private static final int AUTOSAVE_EVERY_TICKS = 30;
     private int ticksSinceSave = 0;
 
-    public TradingView(Market market, User user, ProfileStore store, Runnable onLogout, Runnable onOpenSettings) {
+    public TradingView(Market market, Broker broker, ProfileStore store, Runnable onLogout, Runnable onOpenSettings) {
         this.market = market;
-        this.user = user;
+        this.broker = broker;
+        this.user = broker.getUser();
         this.store = store;
 
         // One tick per second = one simulated trading day
@@ -49,7 +53,7 @@ public class TradingView extends BorderPane {
         stockTable = new StockTable(market.getStocks());
         setLeft(stockTable);
 
-        detailPanel = new StockDetailPanel(user, this::onTrade);
+        detailPanel = new StockDetailPanel(broker, this::onTrade);
         detailPanel.show(stockTable.selectedStockProperty().get());   // first row is already selected by default
         portfolioPanel = new PortfolioPanel(user, market, this::openStock, this::showTrading);
         stockTable.setOnMouseClicked(e -> showTrading());   // clicking the stock list returns to trading
@@ -117,13 +121,14 @@ public class TradingView extends BorderPane {
 
     private void onTrade() {
         refreshSummary();
+        updateActiveStocks();
         save();
     }
 
     private void save() {
         ticksSinceSave = 0;
         try {
-            store.save(user, market.currentPrices());
+            store.save(new Profile(user, market.currentPrices(), market.currentFundamentals(), broker.savedOrders()));
         } catch (IOException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR, e.getMessage());
             alert.setHeaderText("Couldn't save your profile");
@@ -139,6 +144,7 @@ public class TradingView extends BorderPane {
 
     private void onTick() {
         market.tick();
+        updateActiveStocks();
         user.recordPortfolioValue(market);
         stockTable.refresh();
         detailPanel.onTick();
@@ -152,13 +158,17 @@ public class TradingView extends BorderPane {
     }
 
     private void refreshSummary() {
-        cashLabel.setText("Cash " + Format.money(user.getCash()));
+        double reserved = broker.reservedCash();
+        cashLabel.setText(reserved > 0
+                ? "Cash " + Format.money(user.getCash()) + " (" + Format.money(broker.availableCash()) + " free)"
+                : "Cash " + Format.money(user.getCash()));
         portfolioButton.setText("Portfolio " + Format.money(user.portfolioValue(market)) + "  ›");
     }
 
     /** Full order-book simulation for the stock you're looking at and the ones you own. */
     private void updateActiveStocks() {
         Set<String> active = new HashSet<>(user.getHoldings().keySet());
+        active.addAll(broker.symbolsWithOpenOrders());   // so agents can fill your resting orders
         Stock selected = stockTable.selectedStockProperty().get();
         if (selected != null) {
             active.add(selected.getSymbol());

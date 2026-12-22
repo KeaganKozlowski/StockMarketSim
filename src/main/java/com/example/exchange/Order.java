@@ -13,6 +13,7 @@ public final class Order {
     private final int quantity;
     private final TimeInForce timeInForce;
     private int remaining;
+    private boolean selfTradePrevented;
 
     private Order(long id, String owner, Side side, OrderType type,
                   long price, int quantity, TimeInForce timeInForce) {
@@ -47,6 +48,14 @@ public final class Order {
             throw new IllegalStateException("Can't fill " + amount + " when " + remaining + " remain");
         }
         remaining -= amount;
+    }
+
+    void preventSelfTrade(){
+        selfTradePrevented = true;
+    }
+
+    public boolean wasSelfTradePrevented(){
+        return selfTradePrevented;
     }
 
     public long id()                  { return id; }

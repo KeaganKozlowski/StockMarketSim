@@ -200,6 +200,44 @@ class MatchingEngineTest {
     }
 
     @Test
+    void selfTradeIsPreventedAndNothingRestsCrossed() {
+        sell("you", 100, 10);
+
+        OrderResult you = buy("you", 101, 10);
+
+        assertTrue(you.trades().isEmpty());
+        assertTrue(you.order().wasSelfTradePrevented());
+        assertFalse(you.resting());
+        assertEquals(10, you.cancelledQuantity());
+        assertTrue(book.bestBid().isEmpty());
+        assertEquals(p(100), book.bestAsk().getAsLong());   // your ask is untouched
+    }
+
+    @Test
+    void selfTradePreventionStillFillsOtherPeopleFirst() {
+        sell("bob", 100, 10);
+        sell("you", 100.50, 10);
+
+        OrderResult you = buy("you", 101, 15);
+
+        assertEquals(10, you.filledQuantity());   // bob's 10, then stops at your own order
+        assertTrue(you.order().wasSelfTradePrevented());
+        assertEquals(5, you.cancelledQuantity());
+    }
+
+    @Test
+    void marketOrderEstimateMatchesWhatActuallyHappens() {
+        sell("bob", 100, 10);
+        sell("dan", 101, 10);
+        OrderBook.FillEstimate estimate = book.estimateMarketOrder(Side.BUY, 15, "you");
+
+        OrderResult you = exchange.submitMarket(SYMBOL, "you", Side.BUY, 15);
+
+        assertEquals(you.filledQuantity(), estimate.quantity());
+        assertEquals(you.trades().stream().mapToLong(t -> t.price() * t.quantity()).sum(), estimate.cost());
+    }
+
+    @Test
     void invalidOrdersAreRejected() {
         assertThrows(IllegalArgumentException.class, () -> buy("you", 100, 0));
         assertThrows(IllegalArgumentException.class, () -> buy("you", 0, 10));

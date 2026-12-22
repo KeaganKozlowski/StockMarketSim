@@ -329,6 +329,20 @@ public class Market {
         prices.forEach((symbol, price) -> findStock(symbol).ifPresent(stock -> stock.restorePrice(price)));
     }
 
+    /** Every stock's fundamental value, for saving. */
+    public Map<String, Double> currentFundamentals(){
+        Map<String, Double> fundamentals = new HashMap<>();
+        for (Stock stock: stocks){
+            fundamentals.put(stock.getSymbol(), stock.getFundamental());
+        }
+        return fundamentals;
+    }
+
+    /** Put saved fundamentals back. Call after restorePrices, which sets each fundamental to the price. */
+    public void restoreFundamentals(Map<String, Double> fundamentals){
+        fundamentals.forEach((symbol, value) -> findStock(symbol).ifPresent(stock -> stock.updateFundamental(value)));
+    }
+
     public List<Stock> getStocks(){
         return Collections.unmodifiableList(stocks);
     }

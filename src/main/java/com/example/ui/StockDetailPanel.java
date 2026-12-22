@@ -2,14 +2,16 @@ package com.example.ui;
 
 import atlantafx.base.theme.Styles;
 import com.example.Stock;
-import com.example.User;
+import com.example.Broker;
+import com.example.exchange.OrderResult;
+import com.example.exchange.Prices;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 public class StockDetailPanel extends VBox {
-    private final User user;
+    private final Broker broker;
     private final Runnable onTrade;
     private Stock stock;
 
@@ -24,9 +26,9 @@ public class StockDetailPanel extends VBox {
     private final Label statusLabel = new Label();
     private final HBox tradeBar;
 
-    public StockDetailPanel(User user, Runnable onTrade) {
+    public StockDetailPanel(Broker broker, Runnable onTrade) {
         super(16);
-        this.user = user;
+        this.broker = broker;
         this.onTrade = onTrade;
         setPadding(new Insets(20));
 
@@ -118,32 +120,44 @@ public class StockDetailPanel extends VBox {
         changeLabel.setStyle("-fx-text-fill: " + (change >= 0 ? "-color-success-fg" : "-color-danger-fg") + ";");
 
         costLabel.setText("≈ " + Format.money(stock.getPrice() * quantity()));
-        int owned = user.getShares(stock.getSymbol());
-        ownedLabel.setText(owned == 0
-                ? "You don't own any"
-                : String.format("You own %d (%s)", owned, Format.money(owned * stock.getPrice())));
+        int owned = broker.getUser().getShares(stock.getSymbol());
+        int reserved = broker.reservedShares(stock.getSymbol());
+        ownedLabel.setText(owned == 0 ? "You don't own any"
+                : reserved == 0 ? String.format("You own %d (%s)", owned, Format.money(owned * stock.getPrice()))
+                : String.format("You own %d (%d in open orders)", owned, reserved));
     }
 
     private void trade(boolean buying) {
         int quantity = quantity();
-        double price = stock.getPrice();
         try {
-            if (buying) {
-                user.buy(stock, quantity);
-            } else {
-                user.sell(stock, quantity);
-            }
-            statusLabel.setText(String.format("%s %d %s at %s (%s)",
-                    buying ? "Bought" : "Sold", quantity, stock.getSymbol(),
-                    Format.money(price), Format.money(price * quantity)));
-            statusLabel.setStyle("-fx-text-fill: -color-success-fg;");
+            OrderResult result = buying
+                    ? broker.buyMarket(stock, quantity)
+                    : broker.sellMarket(stock, quantity);
+            statusLabel.setText(describe(result, buying));
+            statusLabel.setStyle(result.cancelledQuantity() == 0
+                    ? "-fx-text-fill: -color-success-fg;"
+                    : "-fx-text-fill: -color-warning-fg;");
             onTrade.run();
             refresh();
         } catch (IllegalArgumentException | IllegalStateException e) {
-            // The messages come straight from User's checks, e.g. "Not enough cash: need ..."
+            // The messages come straight from the Broker's checks, e.g. "Not enough buying power: ..."
             statusLabel.setText(e.getMessage());
             statusLabel.setStyle("-fx-text-fill: -color-danger-fg;");
         }
+    }
+
+    /** What actually happened: the average fill price, plus any part that couldn't fill. */
+    private String describe(OrderResult result, boolean buying) {
+        double average = result.averagePrice() / Prices.SCALE;
+        String text = String.format("%s %d %s at an average of %s (%s)",
+                buying ? "Bought" : "Sold", result.filledQuantity(), stock.getSymbol(),
+                Format.money(average), Format.money(average * result.filledQuantity()));
+        if (result.cancelledQuantity() > 0) {
+            text += result.order().wasSelfTradePrevented()
+                    ? String.format(". %d cancelled: the rest would have traded with your own open order", result.cancelledQuantity())
+                    : String.format(". %d cancelled: not enough %s in the book", result.cancelledQuantity(), buying ? "sellers" : "buyers");
+        }
+        return text;
     }
 
     private int quantity() {
