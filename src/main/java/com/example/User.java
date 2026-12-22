@@ -11,7 +11,7 @@ public class User {
     private final Map<String, Integer> holdings = new HashMap<>();   // ticker -> shares
     private final List<Transaction> transactions = new ArrayList<>();
     private static final int MAX_VALUE_HISTORY = 500;
-    private final List<Double> valueHistory = new ArrayList<>();
+    private final RollingHistory valueHistory = new RollingHistory(MAX_VALUE_HISTORY);
 
     public User(String userName) {
         this(userName, STARTING_CASH);
@@ -26,7 +26,9 @@ public class User {
         this(userName, cash);
         this.holdings.putAll(holdings);
         this.transactions.addAll(transactions);
-        this.valueHistory.addAll(valueHistory);
+        for (double value: valueHistory){
+            this.valueHistory.add(value);
+        }
     }
 
     public void buy(Stock stock, int quantity) {
@@ -88,13 +90,10 @@ public class User {
      */
     public void recordPortfolioValue(Market market){
         valueHistory.add(portfolioValue(market));
-        if (valueHistory.size() > MAX_VALUE_HISTORY){
-            valueHistory.remove(0);
-        }
     }
 
     public List<Double> getValueHistory(){
-        return Collections.unmodifiableList(valueHistory);
+        return Collections.unmodifiableList(valueHistory.toList());
     }
 
     public String getUserName(){

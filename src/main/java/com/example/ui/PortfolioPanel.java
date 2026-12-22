@@ -29,7 +29,7 @@ public class PortfolioPanel extends VBox {
     private final TableView<String> holdingsTable = new TableView<>();        // one row per ticker
     private final TableView<Transaction> historyTable = new TableView<>();
 
-    public PortfolioPanel(User user, Market market, Consumer<Stock> onOpenStock) {
+    public PortfolioPanel(User user, Market market, Consumer<Stock> onOpenStock, Runnable onBack) {
         super(16);
         this.user = user;
         this.market = market;
@@ -45,7 +45,14 @@ public class PortfolioPanel extends VBox {
         valueBox.setAlignment(Pos.CENTER_RIGHT);
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox header = new HBox(titleBox, spacer, valueBox);
+
+        Button backButton = new Button("← Back to trading");
+        backButton.getStyleClass().add(Styles.BUTTON_OUTLINED);
+        backButton.setCancelButton(true);
+        backButton.setOnAction(e -> onBack.run());
+
+        HBox header = new HBox(16, backButton, titleBox, spacer, valueBox);
+        header.setAlignment(Pos.CENTER_LEFT);
 
         buildHoldingsTable(onOpenStock);
         buildHistoryTable();
@@ -94,6 +101,16 @@ public class PortfolioPanel extends VBox {
         historyTable.setPlaceholder(new Label("No trades yet"));
     }
 
+    public void show(){
+        chart.setValues(user.getValueHistory());
+        refresh();
+    }
+
+    public void onTick(){
+        chart.addValue(user.portfolioValue(market));
+        refresh();
+    }
+
     public void refresh() {
         double value = user.portfolioValue(market);
         valueLabel.setText(Format.money(value));
@@ -104,7 +121,6 @@ public class PortfolioPanel extends VBox {
         double change = start > 0 ? (value / start - 1) * 100 : 0;
         changeLabel.setText(Format.percent(change) + " over this chart");
         changeLabel.setStyle("-fx-text-fill: " + (change >= 0 ? "-color-success-fg" : "-color-danger-fg") + ";");
-        chart.setValues(history);
 
         // Only replace rows when the set of holdings changes; otherwise just redraw the numbers
         List<String> symbols = user.getHoldings().keySet().stream().sorted().toList();

@@ -19,7 +19,7 @@ public class LoginView extends VBox {
     private final Consumer<Profile> onLogin;
     private final ComboBox<String> profiles = new ComboBox<>();
 
-    public LoginView(ProfileStore store, Consumer<Profile> onLogin) {
+    public LoginView(ProfileStore store, Consumer<Profile> onLogin, Runnable onOpenSettings) {
         super(14);
         this.store = store;
         this.onLogin = onLogin;
@@ -46,11 +46,15 @@ public class LoginView extends VBox {
         newButton.setPrefWidth(WIDTH);
         newButton.setOnAction(e -> createProfile());
 
+        Button settingsButton = new Button("Settings");
+        settingsButton.getStyleClass().add(Styles.FLAT);
+        settingsButton.setOnAction(e -> onOpenSettings.run());
+
         Button quitButton = new Button("Quit");
         quitButton.getStyleClass().add(Styles.FLAT);
         quitButton.setOnAction(e -> Platform.exit());
 
-        getChildren().addAll(title, subtitle, profiles, continueButton, newButton, quitButton);
+        getChildren().addAll(title, subtitle, profiles, continueButton, newButton, settingsButton, quitButton);
     }
 
     private void loadSelected() {

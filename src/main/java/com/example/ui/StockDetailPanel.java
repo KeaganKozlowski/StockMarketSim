@@ -79,6 +79,18 @@ public class StockDetailPanel extends VBox {
         this.stock = stock;
         statusLabel.setText("");
         tradeBar.setDisable(stock == null);
+        if (stock == null){
+            chart.clear();
+        } else {
+            chart.setValues(stock.getPriceHistory());
+        }
+        refresh();
+    }
+
+    public void onTick(){
+        if (stock != null){
+            chart.addValue(stock.getPrice());
+        }
         refresh();
     }
 
@@ -110,8 +122,6 @@ public class StockDetailPanel extends VBox {
         ownedLabel.setText(owned == 0
                 ? "You don't own any"
                 : String.format("You own %d (%s)", owned, Format.money(owned * stock.getPrice())));
-
-        chart.setValues(stock.getPriceHistory());
     }
 
     private void trade(boolean buying) {
