@@ -29,23 +29,42 @@ class StockTest {
     }
 
     @Test
-    void restoringAPriceResetsTheChartInsteadOfJumping() {
+    void restoringAPriceResetsTheChartAndTheFundamental() {
         Stock stock = UserTest.stock("AAPL", 100);
 
         stock.restorePrice(180);
 
         assertEquals(180, stock.getPrice(), DELTA);
+        assertEquals(180, stock.getFundamental(), DELTA);
         assertEquals(List.of(180.0), stock.getPriceHistory());
     }
 
     @Test
-    void copyStartsAtFairValueEvenIfOriginalHasMoved() {
+    void copyStartsAtTheAnchorPriceEvenIfOriginalHasMoved() {
         Stock original = UserTest.stock("AAPL", 100);
         original.updatePrice(150);
+        original.updateFundamental(150);
 
         Stock copy = original.copy();
 
         assertEquals(100, copy.getPrice(), DELTA);
-        assertEquals(100, copy.getFairValue(), DELTA);
+        assertEquals(100, copy.getAnchorPrice(), DELTA);
+        assertEquals(100, copy.getFundamental(), DELTA);
+    }
+
+    @Test
+    void tradesMoveThePriceButTheChartOnlyUpdatesAtEndOfDay() {
+        Stock stock = UserTest.stock("AAPL", 100);
+
+        stock.recordTrade(101, 30);
+        stock.recordTrade(102, 20);
+
+        assertEquals(102, stock.getPrice(), DELTA);                // last trade wins
+        assertEquals(List.of(100.0), stock.getPriceHistory());     // still just the opening point
+
+        stock.endDay();
+
+        assertEquals(List.of(100.0, 102.0), stock.getPriceHistory());
+        assertEquals(50, stock.getLastDayVolume());
     }
 }

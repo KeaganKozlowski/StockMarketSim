@@ -20,6 +20,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.*;
 import javafx.util.Duration;
+import java.util.HashSet;
+import java.util.Set;
 
 public class TradingView extends BorderPane {
     private final Market market;
@@ -52,9 +54,13 @@ public class TradingView extends BorderPane {
         portfolioPanel = new PortfolioPanel(user, market, this::openStock, this::showTrading);
         stockTable.setOnMouseClicked(e -> showTrading());   // clicking the stock list returns to trading
         user.recordPortfolioValue(market);                            // first point on the portfolio chart
-        stockTable.selectedStockProperty().addListener((obs, oldStock, stock) -> detailPanel.show(stock));
+        stockTable.selectedStockProperty().addListener((obs, oldStock, stock) -> {
+            detailPanel.show(stock);
+            updateActiveStocks();
+        });
         setCenter(detailPanel);
 
+        updateActiveStocks();
         refreshSummary();
         ticker.play();
     }
@@ -148,5 +154,15 @@ public class TradingView extends BorderPane {
     private void refreshSummary() {
         cashLabel.setText("Cash " + Format.money(user.getCash()));
         portfolioButton.setText("Portfolio " + Format.money(user.portfolioValue(market)) + "  ›");
+    }
+
+    /** Full order-book simulation for the stock you're looking at and the ones you own. */
+    private void updateActiveStocks() {
+        Set<String> active = new HashSet<>(user.getHoldings().keySet());
+        Stock selected = stockTable.selectedStockProperty().get();
+        if (selected != null) {
+            active.add(selected.getSymbol());
+        }
+        market.setActiveSymbols(active);
     }
 }
