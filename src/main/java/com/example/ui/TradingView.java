@@ -49,8 +49,8 @@ public class TradingView extends BorderPane {
 
         detailPanel = new StockDetailPanel(user, this::onTrade);
         detailPanel.show(stockTable.selectedStockProperty().get());   // first row is already selected by default
-        portfolioPanel = new PortfolioPanel(user, market, this::openStock);
-        stockTable.setOnMouseClicked(e -> setCenter(detailPanel));   // clicking the stock list returns to trading
+        portfolioPanel = new PortfolioPanel(user, market, this::openStock, this::showTrading);
+        stockTable.setOnMouseClicked(e -> showTrading());   // clicking the stock list returns to trading
         user.recordPortfolioValue(market);                            // first point on the portfolio chart
         stockTable.selectedStockProperty().addListener((obs, oldStock, stock) -> detailPanel.show(stock));
         setCenter(detailPanel);
@@ -97,6 +97,10 @@ public class TradingView extends BorderPane {
     private void showPortfolio() {
         portfolioPanel.show();
         setCenter(portfolioPanel);
+    }
+
+    private void showTrading(){
+        setCenter(detailPanel);
     }
 
     private void openStock(Stock stock) {
