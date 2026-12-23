@@ -56,7 +56,7 @@ public class TradingView extends BorderPane {
         stockTable = new StockTable(market.getStocks());
         setLeft(stockTable);
 
-        detailPanel = new StockDetailPanel(broker, this::onTrade);
+        detailPanel = new StockDetailPanel(broker, market, this::onTrade);
         detailPanel.show(stockTable.selectedStockProperty().get());   // first row is already selected by default
         portfolioPanel = new PortfolioPanel(broker, market, this::openStock, this::showTrading, this::onTrade);
         stockTable.setOnMouseClicked(e -> showTrading());   // clicking the stock list returns to trading

@@ -6,6 +6,7 @@ import com.example.Stock;
 import com.example.exchange.OrderResult;
 import com.example.exchange.Prices;
 import com.example.exchange.TimeInForce;
+import com.example.Market;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -43,7 +44,9 @@ public class StockDetailPanel extends VBox {
     private final Label statusLabel = new Label();
     private final VBox ticket;
 
-    public StockDetailPanel(Broker broker, Runnable onTrade) {
+    private final StockInfoPanel infoPanel;
+
+    public StockDetailPanel(Broker broker, Market market, Runnable onTrade) {
         super(16);
         this.broker = broker;
         this.onTrade = onTrade;
@@ -60,12 +63,16 @@ public class StockDetailPanel extends VBox {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox header = new HBox(titleBox, spacer, priceBox);
 
-        VBox.setVgrow(chart, Priority.ALWAYS);   // chart takes all spare height
+        // Chart on the left, order book / trades / stats on the right; together they take all spare height
+        infoPanel = new StockInfoPanel(market, broker);
+        HBox.setHgrow(chart, Priority.ALWAYS);
+        HBox middle = new HBox(16, chart, infoPanel);
+        VBox.setVgrow(middle, Priority.ALWAYS);
 
         ticket = buildTicket();
         statusLabel.setWrapText(true);
 
-        getChildren().addAll(header, chart, ticket, statusLabel);
+        getChildren().addAll(header, middle, ticket, statusLabel);
         show(null);
     }
 
@@ -159,6 +166,7 @@ public class StockDetailPanel extends VBox {
         } else {
             chart.setValues(stock.getPriceHistory());
         }
+        infoPanel.show(stock);
         refresh();
     }
 
@@ -183,6 +191,7 @@ public class StockDetailPanel extends VBox {
             changeLabel.setText("");
             costLabel.setText("");
             ownedLabel.setText("");
+            infoPanel.refresh();
             chart.clear();
             return;
         }

@@ -19,6 +19,9 @@ public class Stock {
     private double fundamental;       // what the stock is "really" worth today: moved by the PriceModel, hidden from the user
     private long volumeToday;         // shares traded so far today
     private long lastDayVolume;       // shares traded in the last full day
+    private double earningsPerShare = Double.NaN;
+
+    public record PriceRange(double low, double high){}
 
     public Stock(String symbol, String company, long marketCap, double price, double dailyChange, String industry, int volume, StockChange history) {
         this.symbol = symbol;
@@ -64,7 +67,17 @@ public class Stock {
      * even if this stock has already moved.
      */
     public Stock copy(){
-        return new Stock(symbol, name, marketCap, basePrice, dailyChange, industry, volume, history);
+        Stock copy = new Stock(symbol, name, marketCap, basePrice, dailyChange, industry, volume, history);
+        copy.earningsPerShare = earningsPerShare;
+        return copy;
+    }
+
+    /**
+     * Package-private: set once by the CSV loader. Earnings per share are worked out from the
+     * snapshot's price and P/E, so the P/E can then move with the live price.
+     */
+    void setPeRatio(double peRatio){
+        earningsPerShare = peRatio > 0 ? basePrice / peRatio : Double.NaN;
     }
 
     /** Set a saved price without drawing a jump on the chart. */
@@ -106,6 +119,28 @@ public class Stock {
 
     public long getLastDayVolume(){
         return lastDayVolume;
+    }
+
+    /** Live price-to-earnings ratio: today's price over the snapshot's earnings per share. NaN with no earnings. */
+    public double getPeRatio(){
+        return price / earningsPerShare;   // NaN carries through when there are no earnings
+    }
+
+    /** Live market cap: the snapshot's number of shares times today's price. */
+    public double getMarketCap(){
+        return basePrice > 0 ? marketCap / basePrice * price : 0;
+    }
+
+    /** Lowest and highest daily closing prices over the last few days, including today's price. */
+    public PriceRange rangeOverLast(int days){
+        List<Double> closes = priceHistory.toList();
+        double low = price;
+        double high = price;
+        for (double close : closes.subList(Math.max(0, closes.size() - days), closes.size())){
+            low = Math.min(low, close);
+            high = Math.max(high, close);
+        }
+        return new PriceRange(low, high);
     }
 
     public String getIndustry(){

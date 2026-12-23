@@ -129,4 +129,30 @@ class MarketTest {
         // 5 bid + 5 ask market-maker levels, plus a few trader orders: day orders expire daily
         assertTrue(market.orderBook("AAPL").restingOrders() < 20);
     }
+
+    // ---- Time and sales ----
+
+    @Test
+    void tradesAppearOnTheTapeNewestFirstAndOnlyTheLast50AreKept() {
+        Stock aapl = normalStock("AAPL", 150);
+        Market market = simulatedMarket(aapl);
+        market.setActiveSymbols(Set.of("AAPL"));
+
+        for (int day = 0; day < 200; day++) {
+            market.tick();
+        }
+
+        List<TradePrint> tape = market.recentTrades("AAPL");
+        assertEquals(50, tape.size());
+        assertEquals(aapl.getPrice(), tape.get(0).price(), 1e-9);   // newest first: the last trade is the last price
+        assertTrue(tape.get(0).day() >= tape.get(49).day());
+        assertEquals(200, market.getDay());
+    }
+
+    @Test
+    void stocksThatNeverTradedHaveAnEmptyTape() {
+        Market market = simulatedMarket(normalStock("AAPL", 150));
+
+        assertTrue(market.recentTrades("AAPL").isEmpty());
+    }
 }

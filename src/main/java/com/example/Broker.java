@@ -132,6 +132,17 @@ public class Broker {
         return Collections.unmodifiableList(new ArrayList<>(openOrders.values()));
     }
 
+    /** How many of your shares are resting at one price, so the order book can mark them as yours. */
+    public int yourQuantityAt(String symbol, Side side, long price) {
+        int quantity = 0;
+        for (OpenOrder open : getOpenOrders()) {
+            if (open.symbol().equals(symbol) && open.order().side() == side && open.order().price() == price) {
+                quantity += open.order().remaining();
+            }
+        }
+        return quantity;
+    }
+
     /** Stocks you have open orders on. They need the full order-book simulation so agents can fill them. */
     public Set<String> symbolsWithOpenOrders() {
         Set<String> symbols = new TreeSet<>();

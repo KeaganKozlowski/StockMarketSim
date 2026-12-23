@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
+import java.util.ArrayDeque;
 
 import com.example.pricemodel.*;
 import com.example.agents.Agent;
@@ -40,6 +41,9 @@ public class Market {
     private final List<Agent> traders;
     private final Random random;
     private final Set<String> activeSymbols = new HashSet<>();   // stocks with a full order-book simulation
+    private static final int TAPE_SIZE = 50;
+    private final Map<String, ArrayDeque<TradePrint>> tapes = new HashMap<>();   // recent trades per stock, newest first
+    private long day = 0;                                                         // simulated days since this market opened
 
     public Market(){
         this(new RandomWalkModel());
@@ -194,7 +198,9 @@ public class Market {
                     }
 
                     StockChange history = new StockChange(price, changeWeek, changeMonth, changeThreeMonths, changeSixMonths, changeInterim, changeYear, changeThreeYears, changeFiveYears);
-                    stocks.add(new Stock(symbol, company, marketCap, price, dailyChange, industry, volume, history));
+                    Stock stock = new Stock(symbol, company, marketCap, price, dailyChange, industry, volume, history);
+                    stock.setPeRatio(priceEarnings);   // blank in the CSV for companies without earnings
+                    stocks.add(stock);
                 } else {
                     count++;
                 }
@@ -266,6 +272,7 @@ public class Market {
      *    other stocks: fast path, so the price simply follows the fundamental
      */
     public void tick(){
+        day++;
         exchange.expireDayOrders();
         for (Stock stock: stocks){
             stock.updateFundamental(priceModel.nextFundamental(stock));
@@ -313,8 +320,25 @@ public class Market {
     }
 
     private void onTrade(Trade trade){
-        findStock(trade.symbol()).ifPresent(stock ->
-                stock.recordTrade(Prices.toDollars(trade.price()), trade.quantity()));
+        double price = Prices.toDollars(trade.price());
+        findStock(trade.symbol()).ifPresent(stock -> stock.recordTrade(price, trade.quantity()));
+
+        ArrayDeque<TradePrint> tape = tapes.computeIfAbsent(trade.symbol(), symbol -> new ArrayDeque<>());
+        tape.addFirst(new TradePrint(day, price, trade.quantity(), trade.aggressor()));
+        if (tape.size() > TAPE_SIZE) {
+            tape.removeLast();
+        }
+    }
+
+    /** The most recent trades in a stock, newest first (up to 50). */
+    public List<TradePrint> recentTrades(String symbol){
+        ArrayDeque<TradePrint> tape = tapes.get(symbol);
+        return tape == null ? List.of() : List.copyOf(tape);
+    }
+
+    /** How many simulated days this market has run since it was opened (not saved). */
+    public long getDay(){
+        return day;
     }
 
     public Map<String, Double> currentPrices(){

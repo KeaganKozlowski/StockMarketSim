@@ -178,6 +178,18 @@ class BrokerTest {
         broker.buyLimit(apple, 1, 0.1234, TimeInForce.GTC);   // sub-penny is fine below $1
     }
 
+    @Test
+    void yourQuantityAtAPriceAddsUpYourOrdersThere() {
+        broker.buyLimit(apple, 20, 99, TimeInForce.GTC);
+        broker.buyLimit(apple, 5, 99, TimeInForce.DAY);
+        broker.buyLimit(apple, 7, 98, TimeInForce.GTC);
+        someoneBuys(100, 99);   // someone else's shares at the same price don't count
+
+        assertEquals(25, broker.yourQuantityAt("AAPL", Side.BUY, Prices.fromDollars(99)));
+        assertEquals(7, broker.yourQuantityAt("AAPL", Side.BUY, Prices.fromDollars(98)));
+        assertEquals(0, broker.yourQuantityAt("AAPL", Side.SELL, Prices.fromDollars(99)));
+    }
+
     // ---- Self-trade prevention ----
 
     @Test
