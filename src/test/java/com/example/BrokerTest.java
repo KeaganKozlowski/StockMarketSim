@@ -7,9 +7,12 @@ import com.example.exchange.OrderResult;
 import com.example.exchange.Prices;
 import com.example.exchange.Side;
 import com.example.exchange.TimeInForce;
+import com.example.exchange.Trade;
 import com.example.pricemodel.RandomWalkModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
@@ -257,5 +260,22 @@ class BrokerTest {
         assertTrue(yours.getOpenOrders().isEmpty());
         double paid = yours.getUser().getTransactions().stream().mapToDouble(Transaction::total).sum();
         assertTrue(paid <= 10 * 147.00 + DELTA, "never pays more than the limit, paid " + paid);
+    }
+
+    @Test
+    void youAreToldWhenARestingOrderFillsButNotForOrdersYouJustPlaced() {
+        List<Trade> told = new ArrayList<>();
+        broker.addRestingFillListener(told::add);
+        someoneSells(10, 100);
+
+        broker.buyMarket(apple, 5);                        // you caused this trade, so you already know
+        assertTrue(told.isEmpty());
+
+        broker.buyLimit(apple, 20, 99, TimeInForce.GTC);   // below the $100 ask, so it rests
+        exchange.submitMarket("AAPL", "seller", Side.SELL, 8);   // someone sells into your bid
+
+        assertEquals(1, told.size());
+        assertEquals(8, told.get(0).quantity());
+        assertEquals(Prices.fromDollars(99), told.get(0).price());
     }
 }

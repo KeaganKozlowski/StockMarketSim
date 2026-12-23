@@ -1,10 +1,14 @@
 package com.example.ui;
 
 import atlantafx.base.theme.Styles;
+import com.example.Broker;
 import com.example.Market;
 import com.example.Stock;
 import com.example.Transaction;
 import com.example.User;
+import com.example.exchange.Prices;
+import com.example.exchange.Side;
+import com.example.exchange.TimeInForce;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -20,6 +24,7 @@ public class PortfolioPanel extends VBox {
     private static final DateTimeFormatter TIME =
             DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault());
 
+    private final Broker broker;
     private final User user;
     private final Market market;
     private final Label valueLabel = new Label();
@@ -27,11 +32,15 @@ public class PortfolioPanel extends VBox {
     private final Label cashLabel = new Label();
     private final PriceChart chart = new PriceChart("Simulated days");
     private final TableView<String> holdingsTable = new TableView<>();        // one row per ticker
+    private final TableView<Broker.OpenOrder> openOrdersTable = new TableView<>();
     private final TableView<Transaction> historyTable = new TableView<>();
+    private final Tab openOrdersTab = new Tab("Open orders", openOrdersTable);
 
-    public PortfolioPanel(User user, Market market, Consumer<Stock> onOpenStock, Runnable onBack) {
+    public PortfolioPanel(Broker broker, Market market, Consumer<Stock> onOpenStock,
+                          Runnable onBack, Runnable onOrdersChanged) {
         super(16);
-        this.user = user;
+        this.broker = broker;
+        this.user = broker.getUser();
         this.market = market;
         setPadding(new Insets(20));
 
@@ -55,9 +64,10 @@ public class PortfolioPanel extends VBox {
         header.setAlignment(Pos.CENTER_LEFT);
 
         buildHoldingsTable(onOpenStock);
+        buildOpenOrdersTable(onOrdersChanged);
         buildHistoryTable();
 
-        TabPane tabs = new TabPane(new Tab("Holdings", holdingsTable), new Tab("History", historyTable));
+        TabPane tabs = new TabPane(new Tab("Holdings", holdingsTable), openOrdersTab, new Tab("History", historyTable));
         tabs.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
 
         chart.setPrefHeight(280);
@@ -89,6 +99,46 @@ public class PortfolioPanel extends VBox {
         });
     }
 
+    private void buildOpenOrdersTable(Runnable onOrdersChanged) {
+        openOrdersTable.getColumns().add(Columns.text("Symbol", Broker.OpenOrder::symbol));
+        openOrdersTable.getColumns().add(Columns.text("Side",
+                open -> open.order().side() == Side.BUY ? "Buy" : "Sell"));
+        openOrdersTable.getColumns().add(Columns.money("Limit",
+                open -> Prices.toDollars(open.order().price())));
+        openOrdersTable.getColumns().add(Columns.text("Filled",
+                open -> open.order().filled() + " of " + open.order().quantity()));
+        openOrdersTable.getColumns().add(Columns.text("Good for",
+                open -> open.order().timeInForce() == TimeInForce.GTC ? "Until cancelled" : "Today only"));
+
+        // A Cancel button on every row
+        TableColumn<Broker.OpenOrder, Void> cancelColumn = new TableColumn<>();
+        cancelColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button cancel = new Button("Cancel");
+
+            {
+                cancel.getStyleClass().addAll(Styles.SMALL, Styles.FLAT, Styles.DANGER);
+                cancel.setOnAction(e -> {
+                    Broker.OpenOrder open = getTableRow().getItem();
+                    if (open != null) {
+                        broker.cancel(open.order().id());
+                        onOrdersChanged.run();          // free cash, active stocks and saving all update
+                        PortfolioPanel.this.refresh();
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : cancel);
+            }
+        });
+        openOrdersTable.getColumns().add(cancelColumn);
+
+        openOrdersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        openOrdersTable.setPlaceholder(new Label("No open orders. Limit orders that don't fill straight away wait here."));
+    }
+
     private void buildHistoryTable() {
         historyTable.getColumns().add(Columns.text("Time", t -> TIME.format(t.time())));
         historyTable.getColumns().add(Columns.text("Side", t -> t.side().toString()));
@@ -114,7 +164,10 @@ public class PortfolioPanel extends VBox {
     public void refresh() {
         double value = user.portfolioValue(market);
         valueLabel.setText(Format.money(value));
-        cashLabel.setText("Cash " + Format.money(user.getCash()));
+        double reserved = broker.reservedCash();
+        cashLabel.setText(reserved > 0
+                ? "Cash " + Format.money(user.getCash()) + " · " + Format.money(broker.availableCash()) + " free"
+                : "Cash " + Format.money(user.getCash()));
 
         List<Double> history = user.getValueHistory();
         double start = history.isEmpty() ? value : history.get(0);
@@ -128,6 +181,14 @@ public class PortfolioPanel extends VBox {
             holdingsTable.getItems().setAll(symbols);
         }
         holdingsTable.refresh();
+
+        // Same for open orders: new rows only when an order is placed, fills completely, expires or is cancelled
+        List<Broker.OpenOrder> open = broker.getOpenOrders();
+        if (!openOrdersTable.getItems().equals(open)) {
+            openOrdersTable.getItems().setAll(open);
+        }
+        openOrdersTable.refresh();   // partial fills change the "Filled" column
+        openOrdersTab.setText(open.isEmpty() ? "Open orders" : "Open orders (" + open.size() + ")");
 
         List<Transaction> trades = user.getTransactions();
         if (historyTable.getItems().size() != trades.size()) {

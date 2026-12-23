@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Consumer;
 
 /**
  * Your broker: checks you can afford an order, sends it to the exchange, keeps track of your
@@ -33,6 +34,7 @@ public class Broker {
     private final Market market;
     private final Exchange exchange;
     private final Map<Long, OpenOrder> openOrders = new LinkedHashMap<>();   // oldest first
+    private final List<Consumer<Trade>> restingFillListeners = new ArrayList<>();
 
     public Broker(User user, Market market) {
         this.user = user;
@@ -173,6 +175,14 @@ public class Broker {
         return user;
     }
 
+    /**
+     * Be told when one of your resting orders fills, e.g. during a tick while you're not watching.
+     * Not called for fills of an order you've just placed: you see those straight away.
+     */
+    public void addRestingFillListener(Consumer<Trade> listener) {
+        restingFillListeners.add(listener);
+    }
+
     // ---- Fills ----
 
     /** The exchange reports every trade. Apply the ones that involve you to your account. */
@@ -183,6 +193,14 @@ public class Broker {
         }
         if (OWNER.equals(trade.seller())) {
             user.applyFill(trade.symbol(), Transaction.Side.SELL, trade.quantity(), price);
+        }
+        // Your order was the resting one if someone on the other side caused the trade
+        boolean yourOrderWasResting = (OWNER.equals(trade.buyer()) && trade.aggressor() == Side.SELL)
+                || (OWNER.equals(trade.seller()) && trade.aggressor() == Side.BUY);
+        if (yourOrderWasResting) {
+            for (Consumer<Trade> listener : restingFillListeners) {
+                listener.accept(trade);
+            }
         }
     }
 
