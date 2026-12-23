@@ -75,12 +75,16 @@ public class MainApp extends Application {
     }
 
     private void showTrading(Profile profile) {
-        // Each profile gets its own market: fresh copies of every stock, then its saved prices
+        // Each profile gets its own market: fresh copies of every stock, then its saved state
         List<Stock> copies = stockTemplate.stream().map(Stock::copy).toList();
         Market market = new Market(copies, new RandomWalkModel());
         market.restorePrices(profile.marketPrices());
+        market.restoreFundamentals(profile.fundamentals());
 
-        tradingView = new TradingView(market, profile.user(), store, this::showLogin, this::openSettings);
+        Broker broker = new Broker(profile.user(), market);
+        broker.restoreOrders(profile.openOrders());
+
+        tradingView = new TradingView(market, broker, store, this::showLogin, this::openSettings);
         tradingView.setSpeed(settings.speed());
         stage.getScene().setRoot(tradingView);
     }

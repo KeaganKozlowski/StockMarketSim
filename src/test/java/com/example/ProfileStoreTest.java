@@ -7,6 +7,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import com.example.exchange.Side;
+import com.example.exchange.TimeInForce;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ProfileStoreTest {
@@ -21,9 +23,8 @@ class ProfileStoreTest {
     void savedProfileLoadsBackIdentically() throws IOException {
         ProfileStore store = new ProfileStore(dir);
         User user = new User("alice", 1_000);
-        Stock apple = UserTest.stock("AAPL", 100);
-        user.buy(apple, 3);
-        user.sell(apple, 1);
+        user.applyFill("AAPL", Transaction.Side.BUY, 3, 100);
+        user.applyFill("AAPL", Transaction.Side.SELL, 1, 100);
         store.save(user, Map.of());
 
         User loaded = store.load("alice").user();
@@ -63,7 +64,7 @@ class ProfileStoreTest {
         ProfileStore store = new ProfileStore(dir);
         User user = new User("bob", 1_000);
         store.save(user, Map.of());
-        user.buy(UserTest.stock("AAPL", 100), 2);
+        user.applyFill("AAPL", Transaction.Side.BUY, 2, 100);
         store.save(user, Map.of());
 
         assertEquals(800, store.load("bob").user().getCash(), DELTA);
@@ -71,6 +72,34 @@ class ProfileStoreTest {
         try (var files = Files.list(dir)) {
             assertTrue(files.noneMatch(path -> path.toString().endsWith(".tmp")));
         }
+    }
+
+        @Test
+    void fundamentalsAndOpenOrdersRoundTrip() throws IOException {
+        ProfileStore store = new ProfileStore(dir);
+        SavedOrder order = new SavedOrder("AAPL", Side.BUY, 99.50, 40, TimeInForce.GTC);
+        store.save(new Profile(new User("frank", 1_000), Map.of("AAPL", 101.0),
+                Map.of("AAPL", 100.25), List.of(order)));
+
+        Profile loaded = store.load("frank");
+
+        assertEquals(Map.of("AAPL", 101.0), loaded.marketPrices());
+        assertEquals(Map.of("AAPL", 100.25), loaded.fundamentals());
+        assertEquals(List.of(order), loaded.openOrders());
+    }
+
+    @Test
+    void oldVersion2SaveLoadsWithNoFundamentalsOrOpenOrders() throws IOException {
+        Files.writeString(dir.resolve("v2.json"), """
+                {"version":2,"userName":"v2","cash":500.0,"holdings":{},"transactions":[],
+                 "valueHistory":[500.0],"marketPrices":{"AAPL":101.0}}
+                """);
+
+        Profile profile = new ProfileStore(dir).load("v2");
+
+        assertEquals(Map.of("AAPL", 101.0), profile.marketPrices());
+        assertTrue(profile.fundamentals().isEmpty());
+        assertTrue(profile.openOrders().isEmpty());
     }
 
     // ---- Older save files ----

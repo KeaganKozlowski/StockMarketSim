@@ -31,33 +31,25 @@ public class User {
         }
     }
 
-    public void buy(Stock stock, int quantity) {
-        requirePositive(quantity);
-        double cost = stock.getPrice() * quantity;
-        if (cost > cash) {
-            throw new IllegalStateException(
-                    String.format("Not enough cash: need $%.2f, have $%.2f", cost, cash));
-        }
-        cash -= cost;
-        holdings.merge(stock.getSymbol(), quantity, Integer::sum);
-        record(stock, Transaction.Side.BUY, quantity);
-    }
-
-    public void sell(Stock stock, int quantity) {
-        requirePositive(quantity);
-        String symbol = stock.getSymbol();
-        int owned = getShares(symbol);
-        if (quantity > owned) {
-            throw new IllegalStateException(
-                    "You only own " + owned + " shares of " + symbol);
-        }
-        cash += stock.getPrice() * quantity;
-        if (owned == quantity) {
-            holdings.remove(symbol);
+    /**
+     * Apply one fill from the exchange: pay for (or get paid for) shares at the price they traded at.
+     * Package-private: only the Broker calls this, after the exchange reports a trade of yours.
+     * The Broker checks buying power and shares before the order is sent, so this never refuses.
+     */
+    void applyFill(String symbol, Transaction.Side side, int quantity, double price) {
+        if (side == Transaction.Side.BUY) {
+            cash -= price * quantity;
+            holdings.merge(symbol, quantity, Integer::sum);
         } else {
-            holdings.put(symbol, owned - quantity);
+            cash += price * quantity;
+            int left = getShares(symbol) - quantity;
+            if (left > 0) {
+                holdings.put(symbol, left);
+            } else {
+                holdings.remove(symbol);
+            }
         }
-        record(stock, Transaction.Side.SELL, quantity);
+        transactions.add(new Transaction(symbol, side, quantity, price, Instant.now()));
     }
 
     /** Cash plus every holding valued at its current market price. */
@@ -69,17 +61,6 @@ public class User {
                     .orElse(0.0);   // unknown ticker (e.g. old save file): ignore, don't crash
         }
         return value;
-    }
-
-    private void requirePositive(int quantity) {
-        if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be at least 1");
-        }
-    }
-
-    private void record(Stock stock, Transaction.Side side, int quantity) {
-        transactions.add(new Transaction(
-                stock.getSymbol(), side, quantity, stock.getPrice(), Instant.now()));
     }
 
     /**

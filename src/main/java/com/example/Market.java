@@ -8,6 +8,7 @@ import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
 ///Internal
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.HashMap;
 import java.util.Map;
@@ -16,14 +17,33 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.Random;
+import java.util.Set;
+import java.util.ArrayDeque;
 
 import com.example.pricemodel.*;
+import com.example.agents.Agent;
+import com.example.agents.MarketMaker;
+import com.example.agents.NoiseTrader;
+import com.example.exchange.Exchange;
+import com.example.exchange.OrderBook;
+import com.example.exchange.Prices;
+import com.example.exchange.Trade;
 
 //Main Body
 public class Market {
     private final ArrayList<Stock> stocks;
     private final Map<String, Stock> bySymbol = new HashMap<>();
     private final PriceModel priceModel;
+    private final Exchange exchange = new Exchange();
+    private final Agent marketMaker;
+    private final List<Agent> traders;
+    private final Random random;
+    private final Set<String> activeSymbols = new HashSet<>();   // stocks with a full order-book simulation
+    private static final int TAPE_SIZE = 50;
+    private final Map<String, ArrayDeque<TradePrint>> tapes = new HashMap<>();   // recent trades per stock, newest first
+    private long day = 0;                                                         // simulated days since this market opened
 
     public Market(){
         this(new RandomWalkModel());
@@ -33,13 +53,21 @@ public class Market {
         this(loadStocksFromCSV(), priceModel);
     }
 
-    // Will be used by tests
     public Market(List<Stock> stocks, PriceModel priceModel){
+        this(stocks, priceModel, new MarketMaker(), List.of(new NoiseTrader()), new Random());
+    }
+
+    // Tests pass in their own agents and a seeded Random so runs are repeatable
+    public Market(List<Stock> stocks, PriceModel priceModel, Agent marketMaker, List<Agent> traders, Random random){
         this.stocks = new ArrayList<>(stocks);
         this.priceModel = priceModel;
+        this.marketMaker = marketMaker;
+        this.traders = List.copyOf(traders);
+        this.random = random;
         for (Stock stock: stocks){
             bySymbol.put(stock.getSymbol(), stock);
         }
+        exchange.addTradeListener(this::onTrade);   // every trade moves that stock's last price
     }
 
     public Optional<Stock> findStock(String symbol){
@@ -170,7 +198,9 @@ public class Market {
                     }
 
                     StockChange history = new StockChange(price, changeWeek, changeMonth, changeThreeMonths, changeSixMonths, changeInterim, changeYear, changeThreeYears, changeFiveYears);
-                    stocks.add(new Stock(symbol, company, marketCap, price, dailyChange, industry, volume, history));
+                    Stock stock = new Stock(symbol, company, marketCap, price, dailyChange, industry, volume, history);
+                    stock.setPeRatio(priceEarnings);   // blank in the CSV for companies without earnings
+                    stocks.add(stock);
                 } else {
                     count++;
                 }
@@ -234,10 +264,81 @@ public class Market {
      * Advance every stock by one simulated day.
      * 
      */
+        /**
+     * Advance every stock by one simulated day:
+     * 1. yesterday's agent orders expire (your good-till-cancelled orders stay)
+     * 2. each stock's fundamental value moves
+     * 3. active stocks: the market maker re-quotes and traders place orders, and trades set the price
+     *    other stocks: fast path, so the price simply follows the fundamental
+     */
     public void tick(){
+        day++;
+        exchange.expireDayOrders();
         for (Stock stock: stocks){
-            stock.updatePrice(priceModel.nextPrice(stock));
+            stock.updateFundamental(priceModel.nextFundamental(stock));
+            if (activeSymbols.contains(stock.getSymbol())){
+                marketMaker.act(stock, exchange, random);
+                for (Agent trader: traders){
+                    trader.act(stock, exchange, random);
+                }
+                stock.endDay();
+            } else {
+                stock.updatePrice(stock.getFundamental());
+            }
         }
+    }
+
+    /**
+     * Choose which stocks get a full order-book simulation, e.g. the one you're looking at
+     * and the ones you own. A stock that's newly active gets quotes straight away,
+     * so there's something to trade against before the next tick.
+     */
+    public void setActiveSymbols(Collection<String> symbols){
+        Set<String> next = new HashSet<>();
+        for (String symbol: symbols){
+            findStock(symbol).ifPresent(stock -> {
+                next.add(symbol);
+                if (!activeSymbols.contains(symbol)){
+                    marketMaker.act(stock, exchange, random);
+                }
+            });
+        }
+        activeSymbols.clear();
+        activeSymbols.addAll(next);
+    }
+
+    public Set<String> getActiveSymbols(){
+        return Collections.unmodifiableSet(activeSymbols);
+    }
+
+    public Exchange getExchange(){
+        return exchange;
+    }
+
+    public OrderBook orderBook(String symbol){
+        return exchange.book(symbol);
+    }
+
+    private void onTrade(Trade trade){
+        double price = Prices.toDollars(trade.price());
+        findStock(trade.symbol()).ifPresent(stock -> stock.recordTrade(price, trade.quantity()));
+
+        ArrayDeque<TradePrint> tape = tapes.computeIfAbsent(trade.symbol(), symbol -> new ArrayDeque<>());
+        tape.addFirst(new TradePrint(day, price, trade.quantity(), trade.aggressor()));
+        if (tape.size() > TAPE_SIZE) {
+            tape.removeLast();
+        }
+    }
+
+    /** The most recent trades in a stock, newest first (up to 50). */
+    public List<TradePrint> recentTrades(String symbol){
+        ArrayDeque<TradePrint> tape = tapes.get(symbol);
+        return tape == null ? List.of() : List.copyOf(tape);
+    }
+
+    /** How many simulated days this market has run since it was opened (not saved). */
+    public long getDay(){
+        return day;
     }
 
     public Map<String, Double> currentPrices(){
@@ -250,6 +351,20 @@ public class Market {
 
     public void restorePrices(Map<String, Double> prices){
         prices.forEach((symbol, price) -> findStock(symbol).ifPresent(stock -> stock.restorePrice(price)));
+    }
+
+    /** Every stock's fundamental value, for saving. */
+    public Map<String, Double> currentFundamentals(){
+        Map<String, Double> fundamentals = new HashMap<>();
+        for (Stock stock: stocks){
+            fundamentals.put(stock.getSymbol(), stock.getFundamental());
+        }
+        return fundamentals;
+    }
+
+    /** Put saved fundamentals back. Call after restorePrices, which sets each fundamental to the price. */
+    public void restoreFundamentals(Map<String, Double> fundamentals){
+        fundamentals.forEach((symbol, value) -> findStock(symbol).ifPresent(stock -> stock.updateFundamental(value)));
     }
 
     public List<Stock> getStocks(){
