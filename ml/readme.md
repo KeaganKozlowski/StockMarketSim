@@ -9,6 +9,7 @@ Trains the LSTM that drives stock fundamentals in v1.3. It runs in Google Colab,
 | `01_prepare_data.ipynb` | Loads 5 years of Stooq daily prices for 548 large US stocks, computes log returns, splits by year and normalises by each stock's volatility |
 | `02_baselines.ipynb` | Measures the stylized facts of real returns, and scores two simple volatility forecasts |
 | `03_train_lstm.ipynb` | Trains the LSTM, then simulates with it and checks the stylized facts again |
+| `04_export_onnx.ipynb` | Exports the model to ONNX, checks it matches PyTorch, and saves a golden file for the Java test |
 
 ## Running them
 
