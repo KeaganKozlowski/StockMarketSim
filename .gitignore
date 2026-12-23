@@ -34,3 +34,8 @@ hs_err_pid*
 # --- OS files ---
 .DS_Store
 Thumbs.db
+
+# ML data: download it from Stooq, it can't be redistributed
+*.zip
+*.parquet
+*.pt
