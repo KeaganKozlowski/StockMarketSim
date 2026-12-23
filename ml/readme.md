@@ -36,7 +36,7 @@ Each return is normalised by its stock's volatility over the training years only
 |---|---|
 | Constant σ (the v1.2 random walk) | 1.4803 |
 | EWMA, λ = 0.94 (RiskMetrics default) | 1.4763 |
-| EWMA, λ = 0.97 (best of 0.90, 0.94, 0.97, 0.99) | 1.4xxx |
+| EWMA, λ = 0.97 (best of 0.90, 0.94, 0.97, 0.99) | 1.4645 |
 | **LSTM** (60-day window, 32 hidden units) | **1.4347** |
 
 λ was tuned on the same 2025 data it's scored on, which slightly favours EWMA, so the LSTM's lead is a conservative estimate.
